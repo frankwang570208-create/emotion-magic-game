@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我是心情魔法師</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@500;800&display=swap">
+<style>
+/* VOICE: 溫柔、鼓勵、像魔法學校的老師蹲下來陪孩子
+   IDEA: 《我是心情魔法師》學習手冊：條紋紙、彩虹緞帶、戴魔法帽的四位動物同學與小精靈 Q寶
+   PICTURE: 八種情緒臉譜（誇張好辨識的眉、眼、嘴與符號）＋會跟著變表情的角色
+   COLOUR and TYPE: 暖紙底、魔法紫主色、彩虹緞帶點綴、每種情緒一個固定顏色；圓體 Huninn
+   LAYOUT: 首頁簽到與四堂課地圖；每堂課固定四環節步驟條；大人引導獨立分頁 */
+:root{color-scheme:light;
+--bg:#F7F6FB;--paper:#ffffff;--ink:#26324f;--soft:#6e6670;
+--line:#e3d8d2;--magic:#25499E;--magic2:#e4eaf7;--pink:#F15549;--ok:#4F6323;--leaf:#ACB53E;--sand:#B19284}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#fffbea,#F7F6FB 520px) no-repeat,#F7F6FB!important;color:var(--ink);font:17px/1.6 "Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;
+background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+h1,h2,h3{font-family:"Noto Sans TC","Huninn",sans-serif;font-weight:800;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 8px}
+.wrap{max-width:1120px;margin:auto;padding:0 max(4vw,14px)}
+header{background:#fff;color:#25499E;position:sticky;top:0;z-index:5;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px}
+.brand svg{width:40px;height:40px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:4px 14px;border-radius:999px;background:#eef2fb;color:#25499E;font-size:15px}
+.tabs button[aria-selected=true]{background:#25499E;color:#fff}
+.tabs .pill[aria-pressed=true]{background:#F15549;color:#fff}
+.navhome{min-height:44px;padding:4px 16px;border-radius:999px;background:#F15549;color:#fff;font-weight:800;font-size:16px;box-shadow:0 3px 0 #b8352b;margin-left:auto}
+.bar .tabs{margin-left:4px}
+.ribbon{height:8px;background:linear-gradient(90deg,#F15549 0 25%,#F4F3F8 25% 40%,#ACB53E 40% 65%,#4F6323 65% 82%,#B19284 82%)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:center;padding:26px 0 10px}
+.cast{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:4px}
+.cast button{width:clamp(78px,11vw,124px);transition:transform .2s;text-align:center;font-size:14px}
+.cast button:hover{transform:translateY(-6px)}
+.cast svg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 0 rgba(0,0,0,.1))}
+.qb{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
+.qb svg{width:70px;flex:none}
+.bubble{background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:10px 16px}
+.card{background:var(--paper);border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 6px 0 var(--line);margin:18px 0;border:2px solid var(--line)}
+.lead{color:var(--soft)}
+.masks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
+.mk{background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:6px;text-align:center;font-size:16px;min-height:44px}
+.mk svg{width:100%;max-width:92px;display:block;margin:auto}
+.mk.on{border-color:var(--magic);background:var(--magic2)}
+.mk.bad{border-color:var(--pink)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.door{background:var(--paper);border-radius:24px 24px 18px 18px;border:3px solid var(--line);padding:16px;text-align:left;box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;gap:6px;min-height:200px}
+.door .n{display:inline-block;background:var(--c);color:#2d2236;border-radius:999px;padding:0 12px;font-weight:800;font-size:15px;width:max-content}
+.door .faces{display:flex;gap:4px}.door .faces svg{width:48px;height:46px}
+.door small{color:var(--soft);font-size:14px}
+.done{color:var(--ok);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+.steps button{min-height:56px;border-radius:16px;background:var(--paper);border:3px solid var(--line);font-size:15px;line-height:1.2;padding:4px}
+.steps button b{display:block;font-size:12px;color:var(--soft)}
+.steps button[aria-current=true]{border-color:var(--magic);background:var(--magic2)}
+.steps button.ok{border-color:var(--ok)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.fc{background:var(--paper);border-radius:22px;border:4px solid var(--c);padding:12px;text-align:center}
+.fc{background:var(--paper)}.fc .fig{display:block;width:min(100%,190px);margin:0 auto}
+.fc .say{font-size:19px;font-weight:800;margin:2px 0 6px}
+.fc .nm{font-size:28px;font-weight:800;font-family:"Noto Sans TC",sans-serif}
+.fc .wx{font-size:14px;background:var(--c);color:#2d2236;border-radius:999px;padding:0 10px}
+.fc p{font-size:15px;text-align:left;margin:6px 0 0}
+.big{min-height:54px;padding:8px 22px;border-radius:18px;background:#25499E;color:#fff;font-size:18px;box-shadow:0 4px 0 #183273}
+.big:active{transform:translateY(3px);box-shadow:none}
+.big:disabled{opacity:.45;cursor:default}
+.ghost{min-height:46px;padding:6px 16px;border-radius:16px;background:var(--paper);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:12px 16px;margin:8px 0;min-height:54px;font-size:17px}
+.opt.good{border-color:var(--ok);background:#e4f6e4}
+.opt.warn{border-color:var(--pink)}
+.opt.mid{border-color:#f0b43c}
+.out{border-radius:16px;padding:10px 14px;margin:6px 0 0;background:var(--bg);font-size:16px}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg);border-radius:20px;padding:14px}
+.scene p{font-size:clamp(18px,2.8vw,22px);margin:0}
+.scene .who{display:flex}.scene .who svg{width:84px}
+.pause{display:inline-block;background:var(--pink);color:#fff;border-radius:10px;padding:0 10px;font-weight:800;margin-right:6px}
+.chip{min-height:44px;padding:4px 14px;border-radius:999px;background:var(--bg);border:2px solid var(--line);margin:4px 4px 0 0;font-size:16px}
+.chip.on{background:#25499E;color:#fff;border-color:#25499E}
+.sentence{font-size:clamp(19px,3vw,25px);line-height:1.7;margin:10px 0}
+.blank{display:inline-block;min-width:3.5em;border-bottom:4px solid var(--pink);padding:0 6px;color:var(--magic);font-weight:800}
+input[type=text]{font:inherit;font-size:17px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:min(100%,320px)}
+input[type=range]{width:100%;height:44px;accent-color:#25499E}
+.hint{display:none;margin-top:14px;background:#eef0ff;border-left:6px solid var(--magic);border-radius:12px;padding:10px 14px;font-size:15px}
+body.adult .hint{display:block}
+.dots{display:flex;gap:6px;margin:8px 0}.dots i{width:18px;height:18px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ok)}
+.jar{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center}
+.calm4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.calm4 div{border-radius:16px;padding:8px;text-align:center;background:var(--bg);border:3px solid var(--line);font-size:15px}
+.calm4 div.on{border-color:var(--magic);background:var(--magic2)}.calm4 div.ok{border-color:var(--ok)}
+.calm4 b{display:block;font-size:18px}
+.ball{width:130px;height:130px;border-radius:50%;margin:10px auto;background:radial-gradient(circle at 35% 35%,#fff,#c3a6ff);transform:scale(.6);transition:transform 4s ease-in-out}
+.imsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.imsg .chip{display:block;width:100%;text-align:left;border-radius:14px;margin:6px 0 0}
+.therm{height:22px;border-radius:12px;background:linear-gradient(90deg,#55c46a,#f4d03f,#f39c34,#e8553f,#b0213a);margin:4px 0}
+.tre{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.tre button{text-align:left;background:var(--bg);border:3px solid var(--line);border-radius:16px;padding:10px;min-height:54px}
+.tre button.on{border-color:var(--magic);background:var(--magic2)}
+.badge{text-align:center;padding:10px}
+.badge svg{width:150px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:2px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--magic2)}
+.gl ol,.gl ul{padding-left:1.3em;margin:6px 0}.gl li{margin:4px 0}
+.say{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.say svg{width:70px;flex:none}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.shake{animation:sh .5s}@keyframes sh{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+#guidee{position:fixed;left:0;top:0;width:0;height:0;z-index:15;transition:left .6s cubic-bezier(.3,1.3,.5,1),top .6s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+#guidee[hidden]{display:none}
+#guidee>*{position:absolute;pointer-events:auto}
+.gcur{width:20px;height:25px;left:-2px;top:-1px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));pointer-events:none!important;animation:tapme 1.2s ease-in-out infinite}
+@keyframes tapme{50%{transform:translate(3px,4px)}}
+.ghead{width:74px;height:74px;left:16px;top:20px;border-radius:50%;background:#fff;border:3px solid #25499E;box-shadow:0 6px 16px rgba(37,73,158,.3);padding:3px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-5deg)}}
+.gb{left:96px;top:24px;width:min(240px,calc(100vw - 140px));background:#fff;border:3px solid #25499E;border-radius:6px 18px 18px 18px;padding:8px 12px;box-shadow:0 6px 16px rgba(0,0,0,.14);font-size:15px}
+.gb[hidden]{display:none}
+.gb p{margin:0 0 6px}
+.gbtn{min-height:36px;padding:2px 12px;border-radius:999px;background:#eef2fb;color:#25499E;font-size:14px}
+.gdir{left:16px;top:98px;background:#F15549;color:#fff;border-radius:999px;padding:0 10px;font-size:14px;font-weight:800;white-space:nowrap}
+.gdir[hidden]{display:none}
+#guidee.fx .gcur{left:auto;right:-2px;transform:scaleX(-1)}
+#guidee.fx .ghead{left:auto;right:16px}
+#guidee.fx .gb{left:auto;right:96px;border-radius:18px 6px 18px 18px}
+#guidee.fx .gdir{left:auto;right:16px}
+#guidee.fy .gcur{top:auto;bottom:-1px}
+#guidee.fy .ghead{top:auto;bottom:20px}
+#guidee.fy .gb{top:auto;bottom:24px}
+#guidee.fy .gdir{top:auto;bottom:98px}
+#guidee.fx.fy .gcur{transform:scale(-1,-1)}#guidee.fy:not(.fx) .gcur{transform:scaleY(-1)}
+#guidee.park .gcur{display:none}
+@media(max-width:600px){.ghead{width:60px;height:60px}.gb{left:80px;width:min(200px,calc(100vw - 100px))}#guidee.fx .gb{right:80px}}
+
+@media(prefers-reduced-motion:reduce){#guidee{transition:none}}
+#cele{position:fixed;inset:0;z-index:18;background:rgba(255,251,234,.92);display:grid;place-items:center;padding:16px}
+#cele[hidden]{display:none}
+.bigcap{font-size:clamp(32px,9vw,84px);white-space:nowrap;line-height:1.1;color:#F15549;margin:10px 0;text-shadow:0 4px 0 #ffd23f;animation:cap 1s ease-in-out infinite alternate}
+@keyframes cap{to{transform:scale(1.07) rotate(-2deg)}}
+.ract{position:sticky;bottom:0;z-index:4;background:rgba(255,251,234,.96);border-top:3px solid #ACB53E;padding:10px 6px;margin:10px -6px 0}
+#allDone{text-align:center;border:4px solid #F15549;background:#fffbea}
+#allDone h2{font-size:clamp(34px,7vw,56px);color:#F15549;text-shadow:0 3px 0 #ffd23f}
+#cele .cc{background:#fff;border:4px solid #F15549;border-radius:28px;padding:22px;text-align:center;max-width:520px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+main{padding-bottom:120px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+footer{padding:24px 0 40px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.jar{grid-template-columns:1fr}.jar svg{max-width:180px;display:block;margin:auto}.imsg{grid-template-columns:1fr}.calm4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps button{font-size:13px}}
+@media(max-width:600px){.bar{gap:6px}.tabs{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tabs button{flex:none}.steps button b{font-size:11px}.tabs button{padding:4px 10px}.scene{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:800}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap bar">
+    <div class="brand" id="brand"></div>
+    <button class="navhome" id="navHome">回課程導覽</button>
+    <nav class="tabs">
+      <button role="tab" data-v="home" aria-selected="true">魔法學校</button>
+      <button role="tab" data-v="faces" aria-selected="false">心情臉譜</button>
+      <button role="tab" data-v="report" aria-selected="false">闖關報告</button>
+      <button role="tab" data-v="guide" aria-selected="false">大人引導</button>
+      <button class="pill" id="sndBtn" aria-pressed="true">音效開</button>
+      <button class="pill" id="adultBtn" aria-pressed="false">帶領者提示</button>
+    </nav>
+  </div>
+  <div class="ribbon"></div>
+</header>
+
+<main class="wrap">
+  <section id="v-home">
+    <div class="hero">
+      <div>
+        <h1>我是心情魔法師</h1>
+        <p class="lead" style="font-size:18px;margin-top:8px">和四位戴魔法帽的小一同學，跟著小精靈 Q寶，上完四堂魔法課：發現好心情、分享好心情、發現壞心情、幫解壞心情。</p>
+        <div class="qb" id="qbSay"></div>
+      </div>
+      <div class="cast" id="cast"></div>
+    </div>
+    <div class="card">
+      <h2>今天的心情報</h2>
+      <p class="lead">進教室先簽到：你現在的心情最像哪一張臉？</p>
+      <div class="masks" id="checkin"></div>
+    </div>
+    <h2 style="margin-top:26px">四堂魔法課</h2>
+    <p class="lead">每堂課 40 分鐘，都走一樣的四個環節：心情好朋友、心情故事、心情法寶物、EQ 魔法小知識。</p>
+    <div class="card" id="allDone" hidden><h2>恭喜，您好棒！</h2><p style="font-size:18px">四枚魔法徽章全部到手，你是真正的心情魔法師！</p><div class="row" style="justify-content:center"><button class="big" id="celeAgain">再看一次慶祝</button><button class="big" id="doneReport" style="background:#4F6323;box-shadow:0 4px 0 #2f3d14">看闖關報告</button><button class="ghost" id="resetAll">換下一位小朋友，重新開始</button></div></div>
+    <div class="doors" id="doors"></div>
+  </section>
+
+  <section id="v-lesson" hidden></section>
+
+  <section id="v-faces" hidden>
+    <h2 style="margin-top:22px">八種心情臉譜</h2>
+    <p class="lead">先認識四種好心情，再認識四種壞心情。看眉毛、眼睛、嘴巴，再看身體線索。點卡片會唸給你聽。</p>
+    <div class="fgrid" id="faceGrid"></div>
+  </section>
+
+  <section id="v-report" hidden><div id="rBody" style="margin-top:20px"></div><div class="row ract"><button class="big" id="rCopy">複製報告文字</button><button class="big" id="rAgain" style="background:#F15549;box-shadow:0 4px 0 #b8352b">回課程導覽再玩一次</button><button class="big" id="rBack" style="background:#4F6323;box-shadow:0 4px 0 #2f3d14">未完成，保留資料下次再玩</button></div><p id="rMsg" class="lead" style="font-weight:800"></p></section>
+  <section id="v-guide" hidden class="gl"></section>
+  <footer id="foot"></footer>
+</main>
+<canvas id="fx"></canvas>
+
+<script>
+{
+/* ===== 資料：八種情緒（四好心情＋四壞心情）===== */
+const E={
+ joy:{nm:'開心',g:'好',c:'#ffd23f',bg:'#fff3c4',say:'好開心！',wx:'晴天',body:'嘴角往上彎、眼睛彎彎亮亮、胸口暖暖的想跳起來',act:'舉起手指比一比，笑開嘴巴！',when:'和朋友一起玩、被稱讚'},
+ surp:{nm:'驚喜',g:'好',c:'#ffb27a',bg:'#fdebd8',say:'哇！真的嗎？',body:'眼睛睜得大大的、眉毛往上跳、嘴巴張成 O 形，接著笑出來',act:'雙手舉高到耳朵旁，說一聲「哇！」',when:'收到意外的禮物、突然聽到好消息'},
+ proud:{nm:'得意',g:'好',c:'#f5b83d',bg:'#fff1d1',say:'我做到了！',body:'抬頭挺胸、下巴抬高、嘴角偷偷上揚，好想讓大家看看',act:'一手叉腰、一手比讚，抬頭挺胸！',when:'努力很久終於完成、學會一件難的事'},
+ moved:{nm:'感動',g:'好',c:'#ff9fc0',bg:'#ffe3ec',say:'好感動，謝謝你…',body:'眼睛熱熱的、流下開心的眼淚、心裡暖暖軟軟的',act:'雙手合在胸口，笑著流下開心的眼淚。',when:'有人特別為你做卡片、難過時有人陪你'},
+ angry:{nm:'生氣',g:'壞',c:'#f87f73',bg:'#fde0dc',say:'我生氣了！',wx:'打雷',body:'眉毛倒豎、牙齒咬緊、雙手握拳、臉頰熱呼呼想大叫',act:'雙手叉腰、皺眉頭，再慢慢把手放下來。',when:'被插隊、東西沒問就被拿走'},
+ sad:{nm:'難過',g:'壞',c:'#8ec5f0',bg:'#dfeaf7',say:'好難過…',wx:'雨天',body:'眼眶濕濕的、嘴角往下、肩膀垂下來、胸口重重的',act:'一手擦擦眼淚，肩膀垂下來。',when:'被拒絕、心愛的東西壞掉、朋友搬走'},
+ fear:{nm:'害怕',g:'壞',c:'#b9a2f0',bg:'#ebe4fb',say:'好可怕…',wx:'烏雲',body:'眼睛睜大、心跳噗通噗通很快、手心冰冰、身體想往後退',act:'雙手摀在嘴巴前，身體發抖。',when:'打雷、黑黑的地方、兇兇的狗'},
+ nerv:{nm:'緊張',g:'壞',c:'#a8c256',bg:'#eef4dc',say:'怎麼辦，好緊張…',body:'肚子裡像有小青蛙在跳、手心流汗、說話會發抖',act:'雙手在肚子前搓一搓，眼睛飄來飄去。',when:'要上台報告、考試、到新班級'}};
+const GOOD=['joy','surp','proud','moved'],BAD=['angry','sad','fear','nerv'],ALL=GOOD.concat(BAD);
+const P={bear:'小熊小雄',rabbit:'小兔小莉',cat:'小貓咪寶',shiba:'柴犬小飛'};
+const QSAY={joy:'晴天來了！是什麼好事讓你這麼開心？把它存進開心小罐子吧。',surp:'哇，驚喜魔法！說說看，什麼事讓你嚇一跳又好開心？',proud:'你一定很努力才做到！說說看你完成了什麼？',moved:'心裡暖暖的對不對？可以跟讓你感動的人說聲謝謝。',angry:'打雷了！生氣是可以的，但行動不能傷害自己和別人。我們先一起深呼吸。',sad:'下雨了，想哭的時候可以哭，老師和朋友會陪著你。',fear:'烏雲飄過來了。害怕的時候，找一個信任的大人牽著你。',nerv:'肚子裡的小青蛙在跳嗎？拍拍肚子跟牠說：謝謝你提醒我要準備好！'};
+
+/* ===== 繪圖：臉部特徵（同一套用在臉譜與角色）===== */
+const D='#2b1d14',SK='stroke="'+D+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const star=(x,y,r,f)=>'<path d="M'+x+' '+(y-r)+' Q'+x+' '+y+' '+(x+r)+' '+y+' Q'+x+' '+y+' '+x+' '+(y+r)+' Q'+x+' '+y+' '+(x-r)+' '+y+' Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="'+(f||'#ffc93c')+'"/>';
+const drop=(x,y,s,f)=>'<path d="M'+x+' '+y+' q-'+(5*s)+' '+(9*s)+' 0 '+(12*s)+' q'+(5*s)+' -'+(3*s)+' 0 -'+(12*s)+'z" fill="'+(f||'#4aa8ff')+'"/>';
+const blush='<ellipse cx="30" cy="76" rx="8" ry="5" fill="#ff6f91" opacity=".45"/><ellipse cx="90" cy="76" rx="8" ry="5" fill="#ff6f91" opacity=".45"/>';
+const eyeW=(x,y,r,pr,dx)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+D+'" stroke-width="3"/><circle cx="'+(x+(dx||0))+'" cy="'+y+'" r="'+pr+'" fill="'+D+'"/>';
+function feat(e){
+ switch(e){
+ case 'joy':return blush+'<path d="M35 60 q9 -12 18 0 M67 60 q9 -12 18 0" '+SK+'/><path d="M38 78 q22 28 44 0z" fill="#8a2b25" stroke="'+D+'" stroke-width="4" stroke-linejoin="round"/><ellipse cx="60" cy="90" rx="9" ry="4.5" fill="#ff7b7b"/>';
+ case 'surp':return '<path d="M32 38 q11 -11 22 0 M66 38 q11 -11 22 0" '+SK+'/>'+eyeW(44,58,10,4.5)+eyeW(76,58,10,4.5)+'<ellipse cx="60" cy="90" rx="8" ry="11" fill="#8a2b25" stroke="'+D+'" stroke-width="3"/>'+star(14,26,9)+star(106,22,8)+star(104,48,5);
+ case 'proud':return blush+'<path d="M33 44 q10 -6 20 -2 M67 42 q10 -4 20 2" '+SK+'/><path d="M35 58 q9 7 18 0 M67 58 q9 7 18 0" '+SK+'/><path d="M44 82 q18 14 34 -6" '+SK+'/>'+star(104,24,10)+star(16,30,6);
+ case 'moved':return blush+'<path d="M35 46 q9 -5 18 1 M67 47 q9 -6 18 -1" '+SK+'/><path d="M35 60 q9 -10 18 0 M67 60 q9 -10 18 0" '+SK+'/><path d="M40 64 q-3 10 -1 20 M80 64 q3 10 1 20" stroke="#4aa8ff" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M46 84 q7 8 14 0 q7 8 14 0" '+SK+'/><path d="M60 22 c-6 -10 -20 -2 0 12 c20 -14 6 -22 0 -12z" fill="#ff4f7e"/>';
+ case 'angry':return '<circle cx="60" cy="64" r="44" fill="#ff2d1f" opacity=".2"/><path d="M30 42 L54 54 M90 42 L66 54" stroke="'+D+'" stroke-width="7" stroke-linecap="round"/><path d="M37 61 h15 M68 61 h15" '+SK+'/><circle cx="45" cy="63" r="3.5" fill="'+D+'"/><circle cx="75" cy="63" r="3.5" fill="'+D+'"/><rect x="42" y="80" width="36" height="14" rx="4" fill="#fff" stroke="'+D+'" stroke-width="4"/><path d="M42 87 h36 M51 80 v14 M60 80 v14 M69 80 v14" stroke="'+D+'" stroke-width="2"/><path d="M96 16 q4 6 0 10 M104 22 q-6 4 -10 0 M92 30 q-4 -6 0 -10 M84 24 q6 -4 10 0" stroke="#e01b1b" stroke-width="4" stroke-linecap="round" fill="none"/>';
+ case 'sad':return '<circle cx="60" cy="64" r="44" fill="#2f7bff" opacity=".12"/><path d="M33 50 L52 42 M87 50 L68 42" '+SK+'/><path d="M36 60 q8 6 16 0 M68 60 q8 6 16 0" '+SK+'/><path d="M40 96 q20 -20 40 0" '+SK+'/>'+drop(40,66,1.6)+drop(82,66,1.6)+drop(36,86,1.1);
+ case 'fear':return '<rect x="30" y="18" width="60" height="26" rx="10" fill="#6a4fd0" opacity=".35"/><path d="M42 22 v14 M52 20 v16 M62 20 v16 M72 20 v16" stroke="#4c34a8" stroke-width="3" stroke-linecap="round"/><path d="M32 48 L52 40 M88 48 L68 40" '+SK+'/>'+eyeW(44,60,11,2.6)+eyeW(76,60,11,2.6)+'<path d="M40 84 q20 -6 40 0 q0 14 -20 14 q-20 0 -20 -14z" fill="#5a1f1f" stroke="'+D+'" stroke-width="3"/><path d="M8 50 q-5 8 0 16 M14 46 q-6 12 0 24 M112 50 q5 8 0 16 M106 46 q6 12 0 24" stroke="#4c34a8" stroke-width="3" stroke-linecap="round" fill="none"/>';
+ case 'nerv':return '<path d="M34 50 L52 46 M86 50 L68 46" '+SK+'/>'+eyeW(44,61,8,4,3)+eyeW(76,61,8,4,3)+'<path d="M40 88 l7 -6 l7 6 l6 -6 l7 6 l6 -6 l7 6" '+SK+'/>'+drop(102,30,2.2,'#7cc8ff')+drop(18,46,1.5,'#7cc8ff')+'<path d="M8 82 l6 -4 M8 92 l7 0 M112 82 l-6 -4 M112 92 l-7 0" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>';
+ default:return blush+'<circle cx="44" cy="61" r="5" fill="'+D+'"/><circle cx="76" cy="61" r="5" fill="'+D+'"/><path d="M50 84 q10 8 20 0" '+SK+'/>';}
+}
+/* ===== 全身動作版情緒臉譜（格子外套男孩）===== */
+const K='#1f2937',SKIN='#fde4cc',JK='#3d4f86';
+const ln=(d,w,c)=>'<path d="'+d+'" stroke="'+(c||K)+'" stroke-width="'+(w||4)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+const spark=(x,y,r)=>'<path d="M'+x+' '+(y-r)+' Q'+x+' '+y+' '+(x+r)+' '+y+' Q'+x+' '+y+' '+x+' '+(y+r)+' Q'+x+' '+y+' '+(x-r)+' '+y+' Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="#ffd23f" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/>';
+const cloud=(x,y,f)=>'<path d="M'+(x-22)+' '+(y+8)+' q-4 -14 10 -14 q4 -12 18 -8 q10 -8 18 4 q12 0 10 18z" fill="'+(f||'#fff')+'" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/>';
+const tear=(x,y,s)=>'<path d="M'+x+' '+y+' q-'+(6*s)+' '+(10*s)+' 0 '+(14*s)+' q'+(6*s)+' -'+(4*s)+' 0 -'+(14*s)+'z" fill="#7cc4ff" stroke="'+K+'" stroke-width="2"/>';
+const POSE={joy:[[64,165,46,200,52,228],[136,165,166,148,172,118]],sad:[[64,165,56,200,60,232],[136,165,140,140,122,116]],angry:[[64,165,14,192,64,216],[136,165,186,192,136,216]],
+ fear:[[64,165,70,182,90,150],[136,165,130,182,110,150]],surp:[[64,165,40,134,40,102],[136,165,160,134,160,102]],proud:[[64,165,16,192,66,214],[136,165,170,176,160,150]],
+ moved:[[64,165,80,196,96,186],[136,165,120,196,104,186]],nerv:[[64,165,66,204,94,214],[136,165,134,204,106,214]]};
+function arm(p){const d='M'+p[0]+' '+p[1]+' Q'+p[2]+' '+p[3]+' '+p[4]+' '+p[5];return ln(d,20)+ln(d,13,JK)+'<circle cx="'+p[4]+'" cy="'+p[5]+'" r="9" fill="'+SKIN+'" stroke="'+K+'" stroke-width="3"/>'}
+function bface(e){
+ const ck=(c)=>'<ellipse cx="68" cy="117" rx="9" ry="5.5" fill="'+(c||'#ff8fa3')+'" opacity=".65"/><ellipse cx="132" cy="117" rx="9" ry="5.5" fill="'+(c||'#ff8fa3')+'" opacity=".65"/>';
+ const eyeW=(x,y,r,p,dx)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+K+'" stroke-width="3"/><circle cx="'+(x+(dx||0))+'" cy="'+y+'" r="'+p+'" fill="'+K+'"/>';
+ switch(e){
+ case 'joy':return ck()+ln('M72 104 q8 -10 16 0 M112 104 q8 -10 16 0')+'<path d="M86 119 q14 18 28 0z" fill="#e0465a" stroke="'+K+'" stroke-width="3.5" stroke-linejoin="round"/>'+spark(38,58,10)+spark(166,52,12)+spark(178,106,8);
+ case 'sad':return ck('#b7a6e8')+ln('M72 92 L88 87 M128 92 L112 87')+ln('M73 102 q8 6 16 0 M111 102 q8 6 16 0')+ln('M80 108 q-3 14 -2 30',6,'#7cc4ff')+ln('M90 130 q5 -6 10 0 q5 6 10 0')+cloud(134,26,'#c9d3df')+ln('M124 40 l-3 7 M134 40 l-3 7 M144 40 l-3 7',3,'#3b82f6');
+ case 'angry':return ck('#ff6b6b')+ln('M70 88 L91 97 M130 88 L109 97',5.5)+'<circle cx="82" cy="105" r="5" fill="'+K+'"/><circle cx="118" cy="105" r="5" fill="'+K+'"/>'+ln('M86 130 q14 -12 28 0')+cloud(54,58)+cloud(150,58)+ln('M124 44 q4 8 0 16 M136 44 q-4 8 0 16 M118 50 q8 4 24 0 M118 56 q8 -4 24 0',5,'#e11d48');
+ case 'fear':return ck('#c4b5fd')+ln('M70 88 q10 -7 20 -2 M130 88 q-10 -7 -20 -2')+eyeW(80,104,9,3.5)+eyeW(120,104,9,3.5)+ln('M86 126 l5 -5 l5 5 l4 -5 l5 5 l5 -5 l5 5',3.5)+tear(150,76,1.3)+ln('M28 78 q-5 7 0 14 q5 7 0 14 M172 78 q5 7 0 14 q-5 7 0 14',3.5,'#8b5cf6');
+ case 'surp':return ck('#ffb38a')+ln('M70 84 q10 -9 20 0 M110 84 q10 -9 20 0')+eyeW(80,104,10,5)+eyeW(120,104,10,5)+'<ellipse cx="100" cy="129" rx="7.5" ry="9.5" fill="#b91c1c" stroke="'+K+'" stroke-width="3"/>'+ln('M30 30 l4 22 M170 30 l-4 22',5,'#f97316')+'<circle cx="35" cy="60" r="3" fill="#f97316"/><circle cx="165" cy="60" r="3" fill="#f97316"/>';
+ case 'proud':return ck()+ln('M70 88 q10 -5 20 -1 M110 87 q10 -4 20 1')+ln('M72 102 q8 6 16 0 M112 102 q8 6 16 0')+ln('M88 124 q14 10 26 -5')+spark(168,46,13)+spark(32,56,8);
+ case 'moved':return ck()+ln('M72 104 q8 -10 16 0 M112 104 q8 -10 16 0')+ln('M76 108 q-3 12 -1 24 M124 108 q3 12 1 24',6,'#7cc4ff')+ln('M88 123 q12 10 24 0')+'<path d="M100 26 c-8 -14 -28 -3 0 16 c28 -19 8 -30 0 -16z" fill="#ff5c8a" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/>';
+ case 'nerv':return ck('#ffb3a7')+ln('M72 92 L88 88 M128 92 L112 88')+eyeW(80,104,8,4,3)+eyeW(120,104,8,4,3)+ln('M88 127 q4 -5 8 0 q4 5 8 0 q4 -5 8 0',3.5)+tear(152,64,1.3)+tear(162,90,1)+tear(42,74,1)+ln('M60 250 q-6 6 0 12 M140 250 q6 6 0 12',3,'#64748b');
+ default:return ck()+'<circle cx="82" cy="104" r="5" fill="'+K+'"/><circle cx="118" cy="104" r="5" fill="'+K+'"/>'+ln('M90 122 q10 8 20 0');}
+}
+function boy(e,o){o=o||{};const m=E[e];let s='<svg viewBox="'+(o.crop?'26 16 148 140':'0 0 200 300')+'" role="img" aria-label="'+m.nm+'臉譜：'+m.say+'">';
+ if(o.bg)s+=o.crop?'<circle cx="100" cy="86" r="72" fill="'+m.bg+'"/>':'<rect x="2" y="2" width="196" height="296" rx="26" fill="'+m.bg+'"/>';
+ s+='<ellipse cx="100" cy="284" rx="50" ry="7" fill="#000" opacity=".08"/><rect x="77" y="232" width="20" height="40" rx="4" fill="#374151" stroke="'+K+'" stroke-width="3"/><rect x="103" y="232" width="20" height="40" rx="4" fill="#374151" stroke="'+K+'" stroke-width="3"/><ellipse cx="85" cy="276" rx="14" ry="7" fill="#111827"/><ellipse cx="115" cy="276" rx="14" ry="7" fill="#111827"/>';
+ s+='<path d="M58 170 q0 -20 22 -22 h40 q22 2 22 22 v56 q0 10 -10 10 h-64 q-10 0 -10 -10z" fill="'+JK+'" stroke="'+K+'" stroke-width="4"/>'+ln('M78 152 v82 M100 160 v74 M122 152 v82 M60 190 h80 M60 212 h80',2,'#6b7fb8')+'<path d="M86 148 L100 182 L114 148z" fill="#111827"/>'+ln('M82 150 L100 186 L118 150',4,'#2a3866')+'<rect x="122" y="182" width="10" height="5" rx="1" fill="#c4b5fd"/>';
+ s+=POSE[e].map(arm).join('');
+ if(e==='proud')s+='<rect x="155" y="132" width="9" height="14" rx="4" fill="'+SKIN+'" stroke="'+K+'" stroke-width="3"/>';
+ if(e==='joy')s+='<rect x="168" y="100" width="8" height="14" rx="4" fill="'+SKIN+'" stroke="'+K+'" stroke-width="3"/>';
+ s+='<circle cx="44" cy="102" r="10" fill="'+SKIN+'" stroke="'+K+'" stroke-width="3"/><circle cx="156" cy="102" r="10" fill="'+SKIN+'" stroke="'+K+'" stroke-width="3"/><circle cx="100" cy="96" r="56" fill="'+SKIN+'" stroke="'+K+'" stroke-width="4"/>';
+ s+='<path d="M45 92 q-4 -52 55 -53 q59 1 55 53 q-12 -20 -30 -24 q-10 10 -25 8 q-14 -2 -22 -9 q-20 5 -33 25z" fill="'+K+'"/>'+ln('M96 40 q2 -12 14 -9',4);
+ if(['surp','fear'].includes(e))s+=POSE[e].map(arm).join('');
+ return s+bface(e)+'</svg>'}
+function mask(e){return boy(e,{bg:1})}
+function headIcon(e){return boy(e,{crop:1,bg:1})}
+const HAT='<path d="M40 14 L64 -22 L82 12z" fill="#25499E" stroke="#183273" stroke-width="3" stroke-linejoin="round"/><path d="M34 14 q30 -8 54 0" stroke="#F15549" stroke-width="6" stroke-linecap="round" fill="none"/>'+star(64,-2,5,'#ffd23f');
+function pal(k,e,hat){
+ let s='<svg viewBox="0 -26 120 146" role="img" aria-label="'+P[k]+(E[e]?'覺得'+E[e].nm:'')+'">';
+ if(k==='bear')s+='<circle cx="24" cy="30" r="17" fill="#9a6238"/><circle cx="96" cy="30" r="17" fill="#9a6238"/><circle cx="24" cy="30" r="8" fill="#e3a978"/><circle cx="96" cy="30" r="8" fill="#e3a978"/><circle cx="60" cy="66" r="48" fill="#a96d40"/><ellipse cx="60" cy="88" rx="26" ry="17" fill="#f3d6b4"/><ellipse cx="60" cy="74" rx="7" ry="5" fill="#3a2418"/>';
+ if(k==='rabbit')s+='<ellipse cx="38" cy="4" rx="12" ry="32" fill="#e9dccd" stroke="#cdb8a3" stroke-width="2"/><ellipse cx="82" cy="4" rx="12" ry="32" fill="#e9dccd" stroke="#cdb8a3" stroke-width="2"/><ellipse cx="38" cy="6" rx="5" ry="22" fill="#ffb3c1"/><ellipse cx="82" cy="6" rx="5" ry="22" fill="#ffb3c1"/><circle cx="60" cy="68" r="46" fill="#efe4d6" stroke="#cdb8a3" stroke-width="2"/><path d="M55 73 h10 l-5 6z" fill="#ff8aa1"/>';
+ if(k==='cat')s+='<path d="M16 46 L22 4 L52 28Z M104 46 L98 4 L68 28Z" fill="#b8a690"/><path d="M24 36 L26 16 L42 30Z M96 36 L94 16 L78 30Z" fill="#ffc6d2"/><circle cx="60" cy="68" r="47" fill="#c4b39d"/><path d="M52 24 l2 12 M60 22 v14 M68 24 l-2 12" stroke="#8a7560" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="90" rx="24" ry="16" fill="#fbf4ea"/><path d="M55 74 h10 l-5 6z" fill="#ff8aa1"/><path d="M8 80 h18 M8 90 l18 -4 M112 80 h-18 M112 90 l-18 -4" stroke="#6f6050" stroke-width="2" stroke-linecap="round"/>';
+ if(k==='shiba')s+='<path d="M14 50 L24 6 L54 30Z M106 50 L96 6 L66 30Z" fill="#e39a4c"/><path d="M24 40 L28 18 L44 32Z M96 40 L92 18 L76 32Z" fill="#fff1dc"/><circle cx="60" cy="68" r="47" fill="#e8a55a"/><path d="M22 78 q10 26 38 26 q28 0 38 -26 q-14 -12 -38 -8 q-24 -4 -38 8z" fill="#fff6e6"/><circle cx="42" cy="46" r="4" fill="#fff6e6"/><circle cx="78" cy="46" r="4" fill="#fff6e6"/><ellipse cx="60" cy="74" rx="7" ry="5" fill="#2b1d14"/>';
+ if(k==='rabbit')s+='<g transform="translate(86 34)"><path d="M0 0 L-14 -9 L-14 9Z M0 0 L14 -9 L14 9Z" fill="#F15549" stroke="#b8352b" stroke-width="2" stroke-linejoin="round"/><circle r="4.5" fill="#ff8a7d" stroke="#b8352b" stroke-width="2"/></g>';if(k==='cat')s+='<g transform="translate(88 30)"><path d="M0 0 L-14 -9 L-14 9Z M0 0 L14 -9 L14 9Z" fill="#F15549" stroke="#b8352b" stroke-width="2" stroke-linejoin="round"/><circle r="4.5" fill="#ff8a7d" stroke="#b8352b" stroke-width="2"/></g>';return s+(hat===false?'':HAT)+feat(e||'calm')+'</svg>';
+}
+function qbao(){return '<svg viewBox="0 0 120 120" role="img" aria-label="魔法小精靈 Q寶"><ellipse cx="22" cy="58" rx="18" ry="11" fill="#bfe6ff" opacity=".9"/><ellipse cx="98" cy="58" rx="18" ry="11" fill="#bfe6ff" opacity=".9"/><path d="M60 6 L74 40 L112 44 L82 68 L92 106 L60 86 L28 106 L38 68 L8 44 L46 40Z" fill="#ffd23f" stroke="#e0a400" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="58" r="4.5" fill="'+D+'"/><circle cx="70" cy="58" r="4.5" fill="'+D+'"/><path d="M52 70 q8 7 16 0" stroke="'+D+'" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="42" cy="68" rx="5" ry="3" fill="#ff6f91" opacity=".5"/><ellipse cx="78" cy="68" rx="5" ry="3" fill="#ff6f91" opacity=".5"/></svg>'}
+
+/* ===== 四堂課資料 ===== */
+const L=[
+ {t:'第一課',nm:'發現好心情',goal:'認識開心、驚喜、得意、感動四種好心情，建立「好心情存款」。',emos:GOOD,pool:GOOD,c:'#fbd0cb',tool:'jar',
+  story:{title:'積木城堡和神祕禮物',scene:'下課時，小雄和小飛花了好久，用積木蓋出一座比桌子還高的城堡。這時小莉跑過來，從背後拿出兩張閃亮亮的貼紙：「送給你們！」',cast:['bear','shiba','rabbit'],
+   asks:[{who:'bear',q:'城堡終於蓋好了，小雄抬頭挺胸看著城堡。他的心情可能是？',ok:['proud','joy'],why:'努力很久完成一件事，會覺得得意、開心。'},{who:'shiba',q:'小飛沒想到會收到貼紙，眼睛睜好大。他的心情可能是？',ok:['surp','joy','moved'],why:'意料之外的好事，就是驚喜！'}],
+   ch:[['把今天的好事放進「開心小罐子」，回家說給家人聽','good','好心情存起來，難過的時候拿出來想一想，心裡就有力量。'],['跟小莉說：「謝謝你，我好驚喜！」','good','說出謝謝和感覺，小莉也會跟著開心。'],['大聲說：「我們的城堡最厲害，你們都蓋不出來！」','warn','得意可以，但拿來比較會讓別人難過。試試把自己的努力說出來就好。']]},
+  quiz:[{q:'開心的小事太小了，不用記下來。',o:['對','不對'],a:1,n:'小小的好事存進「開心小罐子」，就是正向能量存摺，難過時可以拿出來回想。'},{q:'哪一張臉是「驚喜」？',face:['fear','surp','angry'],a:1,n:'驚喜：眉毛往上、眼睛睜大、嘴巴 O 形、旁邊有星星。害怕的眼睛也睜大，但眉毛皺在一起、身體在發抖。'},{q:'得意的時候，怎麼說比較好？',o:['「你們都好笨，只有我會」','「我努力很久終於做到了，好開心！」'],a:1,n:'得意是很棒的感覺，說出自己的努力，不用把別人比下去。'}],
+  hint3:'「正向情緒存摺」：邀請孩子每天放一件小確幸進罐子。遇到挫折時，這些好記憶會變成心理免疫力。'},
+ {t:'第二課',nm:'分享好心情',goal:'練習把好心情傳出去：說謝謝、說讚美、說出自己的感覺。',emos:GOOD,pool:GOOD,c:'#cbd7f1',tool:'share',
+  story:{title:'桌上的祝福卡片',scene:'咪寶感冒請假三天。回到教室時，她發現桌上放著一疊卡片，上面畫著小貓和愛心：「咪寶，我們好想你！」',cast:['cat'],
+   asks:[{who:'cat',q:'看到卡片，咪寶眼睛濕濕的，但嘴角是笑的。她的心情可能是？',ok:['moved','joy','surp'],why:'有人特別為你做一件事，心裡暖暖的，就是感動。開心的眼淚和難過的眼淚不一樣喔。'}],
+   ch:[['走到大家面前說：「謝謝你們，我好感動，我也好想你們！」','good','把好心情說出來，大家都知道自己的卡片送進了咪寶心裡。'],['把卡片收進抽屜，什麼都不說','mid','可能有點害羞，沒關係。不過說一聲謝謝，好心情才傳得出去喔，再選一次。'],['畫一張回禮卡片送給大家','good','用畫的分享心情也很棒！好心情傳來傳去，教室變得好溫暖。']]},
+  quiz:[{q:'把快樂分享給別人，自己的快樂會變少。',o:['對','不對'],a:1,n:'分享好心情，快樂會變成兩倍，也會傳到別人心裡。'},{q:'哪一句「謝謝」最能讓人感動？',o:['「謝謝。」','「謝謝你幫我撿彩色筆，我覺得好溫暖。」'],a:1,n:'說出「你做了什麼」和「我的感覺」，對方就知道自己的好被看見了。'},{q:'哪一張臉是「感動」？',face:['sad','moved','joy'],a:1,n:'感動：眼淚配上往上的嘴角和愛心。難過：眼淚配上往下的嘴角。'}],
+  hint3:'示範完整句型：「誰＋謝謝你做了什麼＋我覺得……」。讓孩子回家對家人也說一次。'},
+ {t:'第三課',nm:'發現壞心情',goal:'正視生氣、難過、害怕、緊張四種壞心情，理解它們從哪裡來。',emos:BAD,pool:BAD,c:'#e2e6ad',tool:'thermo',
+  story:{title:'溜滑梯被插隊',scene:'下課鐘一響，小飛跑到操場，排在溜滑梯第 2 個。正要輪到他時，隔壁班的同學突然擠到他前面。',cast:['shiba'],eye:'插隊的同學可能太想玩，沒注意到後面早就有人在排隊。',
+   asks:[{who:'shiba',q:'小飛眉毛倒豎、咬緊牙齒、握緊拳頭。他的心情可能是？',ok:['angry','sad'],why:'排好隊被插隊，覺得不公平。生氣是在提醒我們「界線被踩到了」。'}],
+   ch:[['用力推那位同學，大喊「走開啦！」','warn','後果預演：同學跌倒擦傷，兩人都被帶去學務處，下課時間全沒了，也沒人知道小飛其實很委屈。'],['自己默默忍住，回家生悶氣','mid','後果預演：沒有吵架，但心裡像吞了一顆大石頭，下次可能更生氣。壞心情不用忍著，再試一個方法。'],['深呼吸，拍拍他說：「我已經排在這裡了，被插隊我很生氣，請你排到後面。」','good','後果預演：大部分同學聽到會願意排到後面；如果不行，就請老師幫忙。']]},
+  quiz:[{q:'「好孩子是不會生氣的，生氣就是不乖。」對嗎？',o:['對，乖學生要一直笑咪咪','不對！每個人都會生氣，這是大腦的保護訊號'],a:1,n:'所有情緒都是好朋友！感覺沒有對錯，只有「行為」需要選擇。'},{q:'生氣到極點時，為什麼好像聽不進老師說話？',o:['大腦警報器大響，暫時把聰明管家關起來了','因為耳朵沒洗乾淨'],a:0,n:'警報器狂響時，要先深呼吸降溫幾十秒，聰明管家才會回來上班。'},{q:'哪一張臉是「緊張」？',face:['fear','nerv','angry'],a:1,n:'緊張：眼睛往旁邊飄、嘴巴歪歪扭扭、一直冒汗。害怕：眼睛睜很大、嘴巴張開、身體發抖。'}],
+  hint3:'用「生氣火山溫度計」：2 級是黃金冷靜時機。請孩子用「我現在覺得＿＿，因為＿＿」說出來，先接納，不急著講道理。'},
+ {t:'第四課',nm:'幫解壞心情',goal:'學會冷靜四步驟與「我訊息」，把壞心情變成安全、有建設性的行動。',emos:ALL,pool:ALL,c:'#e6d8d1',tool:'calm',
+  story:{title:'弄濕的圖畫',scene:'美勞課快交作業了，咪寶畫了一整個早上的森林。小莉拿水桶經過時，不小心絆到桌腳，整杯水灑在畫紙上。',cast:['cat','rabbit'],eye:'咪寶的眼鏡看到「我的畫毀了」；小莉的眼鏡看到「我闖禍了，好怕被罵」。',
+   asks:[{who:'cat',q:'咪寶看著濕掉的畫，眼眶紅紅、嘴角往下。她的心情可能是？',ok:['sad','angry'],why:'心愛的作品壞掉會難過，也可能同時生氣。一次有兩種心情是正常的。'},{who:'rabbit',q:'小莉嚇了一跳，擔心會被罵。她的心情可能是？',ok:['fear','nerv'],why:'不小心闖禍，會害怕、緊張，心裡也覺得對不起。'}],
+   ch:[['馬上大罵：「你是故意弄壞我的畫嗎！」','warn','後果預演：小莉本來想道歉，被罵後也生氣回嘴，現場變成互相指責，畫也沒救回來。'],['先拿抹布擦乾，說：「我很難過，這張畫我畫好久。你是不小心的嗎？」','good','後果預演：小莉馬上一起擦桌子、說對不起。老師還幫忙把水漬變成森林裡的小池塘！']]},
+  quiz:[{q:'看到好朋友在哭，哪一種幫忙最能讓他覺得被懂？',o:['叫他「不要哭了啦，哭很丟臉」','坐在旁邊遞衛生紙，說「你現在很難過對嗎？」'],a:1,n:'同理心不是急著叫別人別哭，而是讓他知道「我懂你，你不是一個人」。'},{q:'功課寫錯好幾次，哪一句魔法話能幫自己加油？',o:['「我只是『還沒』學會，再練一次會更進步！」','「我就是笨蛋，永遠學不會」'],a:0,n:'加上「還沒」兩個字，大腦就會繼續長大，這就是自我激勵的秘密！'},{q:'生氣的時候可以丟東西發洩，等一下再撿就好。',o:['對','不對'],a:1,n:'生氣是可以的，但行動不能傷害自己、別人，也不能破壞東西。'}],
+  hint3:'冷靜四步驟：停下來、自我撫平、深呼吸、理智思考。冷靜後再用「我訊息」：事件＋我的感覺＋我希望。'}];
+const MODS=[['心情好朋友','10 分'],['心情故事','15 分'],['心情法寶物','10 分'],['EQ魔法小知識','5 分']];
+const HINT=['先「看見並接納」情緒，才能談管理。帶全班模仿表情與動作，再問：「什麼樣的事情會讓你出現這種心情天氣？」','在「暫停」處停下來問：「你們猜主角現在是什麼心情？為什麼？」練習從事件推論雙方感受，不急著給答案。','','用問答澄清迷思。口訣：「感覺沒有對錯，行為可以選擇。」孩子答錯時是補充說明的最好時機。'];
+const ANGER=[['Lv.1 平靜微風','綠燈安全區','呼吸均勻、肩膀放鬆，聽得進別人說話。','維持好習慣，適合讀書、合作遊戲。'],['Lv.2 小小煩躁','黃燈預警區（最佳介入點）','眉頭微皺、心裡有點悶、想嘆氣。','黃金冷靜時機！喝口水或做 3 次深呼吸。'],['Lv.3 火山冒煙','橘燈警戒區','臉頰熱熱的、拳頭慢慢握緊、講話變大聲。','紅燈停！用烏龜殼法寶，暫時離開 1 分鐘，不動手。'],['Lv.4 岩漿滾動','紅燈危險區','全身僵硬、眼眶泛紅、很想丟東西或大吼。','先不講道理，到冷靜角抱抱枕、看冷靜瓶。'],['Lv.5 火山大噴發','請大人幫忙','大哭大叫，沒辦法用說的。','大人用平穩的聲音確保安全，風暴過後再一起回顧。']];
+const TRE=[['心情溫度計書籤','生氣、焦慮覺察','不好意思說出口時，把迴紋針推到「3 級」，老師就知道要暫停一下。'],['烏龜殼安全盾牌','快爆發、想打人時','雙臂抱胸低頭縮進「龜殼」，數 1、2、3 深呼吸，提醒自己「手腳不打人」。'],['魔法亮片冷靜瓶','大哭、思緒很亂時','搖一搖瓶子，靜靜看亮粉 30 秒慢慢沉下來，心情也跟著變清澈。'],['掌心勇氣小石頭','害怕、上台緊張時','緊張時握住口袋裡冰涼光滑的石頭，讓自己回到當下。'],['煩惱心情垃圾桶','委屈、念頭停不住','把不開心的事畫下來，揉成紙球丟進煩惱垃圾桶。'],['冷靜角抱抱枕','傷心、需要安全感','用力抱緊抱枕 10 秒，讓自己安心流眼淚和休息。']];
+
+/* ===== 工具：音效、朗讀、彩帶、儲存 ===== */
+let snd=true,ac=null;
+function tone(fs,dur,type){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*dur);g.gain.exponentialRampToValueAtTime(.16,t+i*dur+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*dur+dur*1.6);o.connect(g).connect(ac.destination);o.start(t+i*dur);o.stop(t+i*dur+dur*1.8)})}catch(e){}}
+const tap=()=>tone([660],.07),win=()=>tone([523,659,784,1047],.1),soft=()=>tone([440,370],.15,'sine');
+let VO=null;function pickVoice(){try{const vs=speechSynthesis.getVoices(),fem=/(Mei-?Jia|HanHan|Yating|Hsiao|Xiao|曉|雅婷|美佳|Female|女)/i,zt=vs.filter(v=>/zh[-_]TW/i.test(v.lang)),zh=vs.filter(v=>/^zh/i.test(v.lang));VO=zt.find(v=>fem.test(v.name))||zt[0]||zh.find(v=>fem.test(v.name))||zh[0]||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(t){if(!snd)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';if(VO)u.voice=VO;u.pitch=1.7;u.rate=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[];
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;const start=!parts.length;for(let i=0;i<120;i++)parts.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*15,vy:-Math.random()*13-4,r:Math.random()*7+4,c:E[ALL[i%8]].c,a:Math.random()*6});if(start)requestAnimationFrame(fly)}
+function fly(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});parts=parts.filter(p=>p.y<cv.height+20);if(parts.length)requestAnimationFrame(fly);else cx.clearRect(0,0,cv.width,cv.height)}
+let st={done:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],jar:[],cards:[],checkin:{}};
+try{const s=JSON.parse(localStorage.getItem('eq-magic')||'null');if(s&&s.done)st=Object.assign(st,s)}catch(e){}
+if(!st.log)st.log=[];
+function rec(o){o.l=cur;o.m=mod;st.log.push(o);if(st.log.length>600)st.log.shift();save()}
+function save(){try{localStorage.setItem('eq-magic',JSON.stringify(st))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const hint=t=>'<div class="hint"><b>帶領者提示：</b>'+t+'</div>';
+
+/* ===== 首頁 ===== */
+$('brand').innerHTML=qbao()+'<span>心情魔法學校</span>';
+const castE={bear:'calm',rabbit:'joy',cat:'calm',shiba:'proud'};
+function drawCast(){$('cast').innerHTML=Object.keys(P).map(k=>'<button data-k="'+k+'">'+pal(k,castE[k])+'<b>'+P[k]+'</b></button>').join('')}
+function qSay(t){$('qbSay').innerHTML=qbao()+'<div class="bubble"><b>Q寶：</b>'+t+'</div>'}
+drawCast();qSay('歡迎來到心情魔法學校！點點看四位同學，他們會變出不同的表情。先在下面簽到今天的心情吧！');
+$('cast').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const k=b.dataset.k;castE[k]=ALL[(ALL.indexOf(castE[k])+1)%8];drawCast();tap();speak(P[k]+'現在覺得'+E[castE[k]].nm)});
+$('checkin').innerHTML=ALL.map(e=>'<button class="mk" data-e="'+e+'">'+mask(e)+E[e].nm+'</button>').join('');
+$('checkin').addEventListener('click',ev=>{const b=ev.target.closest('.mk');if(!b)return;const e=b.dataset.e;document.querySelectorAll('#checkin .mk').forEach(x=>x.classList.toggle('on',x===b));st.checkin[e]=(st.checkin[e]||0)+1;save();qSay(QSAY[e]);speak(QSAY[e]);win()});
+function allDone(){return st.done.every(d=>d.every(Boolean))}
+function drawDoors(){const ad=$('allDone');if(ad)ad.hidden=!allDone();$('doors').innerHTML=L.map((l,i)=>{const n=st.done[i].filter(Boolean).length;return '<button class="door" data-i="'+i+'" style="--c:'+l.c+'"><span class="n">'+l.t+'</span><h3>'+l.nm+'</h3><div class="faces">'+l.emos.slice(0,4).map(headIcon).join('')+(l.emos.length>4?'<span style="align-self:center;font-weight:800;white-space:nowrap">＋4</span>':'')+'</div><small>'+l.goal+'</small><span class="'+(n===4?'done':'')+'">'+(n===4?'已取得魔法徽章':'完成 '+n+' / 4 環節')+'</span></button>'}).join('')}
+drawDoors();
+$('doors').addEventListener('click',ev=>{const b=ev.target.closest('.door');if(!b)return;tap();openLesson(+b.dataset.i,0)});
+
+/* ===== 臉譜圖鑑 ===== */
+const who=e=>({joy:'rabbit',surp:'shiba',proud:'bear',moved:'cat',angry:'shiba',sad:'cat',fear:'rabbit',nerv:'bear'})[e];
+const fcard=e=>'<button class="fc" data-e="'+e+'" style="--c:'+E[e].c+'"><svg class="fig"'+boy(e,{bg:1}).slice(4)+'<div class="nm">'+E[e].nm+'</div><div class="say">「'+E[e].say+'」</div><span class="wx">'+(E[e].g==='好'?'好心情':'壞心情')+(E[e].wx?'・心情天氣：'+E[e].wx:'')+'</span><p><b>身體線索：</b>'+E[e].body+'</p><p><b>什麼時候：</b>'+E[e].when+'</p><p><b>跟著做：</b>'+E[e].act+'</p></button>';
+$('faceGrid').innerHTML=ALL.map(fcard).join('');
+document.addEventListener('click',ev=>{const b=ev.target.closest('.fc');if(!b)return;const e=b.dataset.e;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');tap();speak(E[e].nm+'的時候，'+E[e].body)});
+
+/* ===== 課程 ===== */
+let cur=0,mod=0,S={};
+function openLesson(i,m){cur=i;mod=m;clearTimeout(S.tm);S={};show('lesson');renderLesson();scrollTo(0,0)}
+function finishMod(){const was=st.done.every(d=>d.every(Boolean));if(!st.done[cur][mod]){st.done[cur][mod]=1;save()}if(mod<3)gSay('做得好！按「下一個環節」繼續。',true);if(allDone()&&(mod===3||!was))setTimeout(celebrate,900);const nx=$('nextBtn');if(nx){nx.disabled=false;nx.classList.add('pop')}const sb=document.querySelector('.steps [data-m="'+mod+'"]');if(sb)sb.classList.add('ok')}
+function renderLesson(){
+ const l=L[cur];
+ $('v-lesson').innerHTML='<div class="row" style="justify-content:space-between;margin-top:20px"><div><span class="lead">'+l.t+'・40 分鐘</span><h2>'+l.nm+'</h2></div><button class="ghost" id="backHome">回課程地圖</button></div><p class="lead">'+l.goal+'</p><div class="steps">'+MODS.map((m,i)=>'<button data-m="'+i+'" aria-current="'+(i===mod)+'" class="'+(st.done[cur][i]?'ok':'')+'"><b>環節 '+(i+1)+'・'+m[1]+'</b>'+m[0]+'</button>').join('')+'</div><div class="card" id="mod" style="margin-top:0"></div>';
+ [m1,m2,m3,m4][mod](l);gHint();
+}
+function navBtns(){return '<div class="nav2">'+(mod>0?'<button class="ghost" id="prevBtn">上一個環節</button>':'<span></span>')+(mod<3?'<button class="big" id="nextBtn"'+(st.done[cur][mod]?'':' disabled')+'>下一個環節</button>':'')+'</div>'}
+function go(m){clearTimeout(S.tm);mod=m;S={};renderLesson();scrollTo(0,$('v-lesson').offsetTop-60)}
+$('v-lesson').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.id==='backHome'){clearTimeout(S.tm);show('home');scrollTo(0,0);return}
+ if(b.dataset.m){tap();go(+b.dataset.m);return}
+ if(b.id==='prevBtn'){tap();go(mod-1);return}
+ if(b.id==='nextBtn'){if(!b.disabled){tap();go(mod+1)}return}
+ if(S.click)S.click(b)});
+
+/* 環節一：心情好朋友 */
+function m1(l){
+ S.need=3;S.got=0;
+ $('mod').innerHTML='<h3>心情好朋友：看臉、看身體、跟著做</h3><p class="lead">點卡片聽聽看，再一起模仿表情和動作。</p><div class="fgrid">'+l.emos.map(fcard).join('')+'</div><h3 style="margin-top:22px">猜猜我的心情</h3><p class="lead">看眉毛、眼睛、嘴巴，答對 3 題就完成這個環節。</p><div class="dots" id="dots"></div><div class="row"><div id="qFace" style="width:150px"></div><div style="flex:1 1 260px"><div class="masks" id="qOpts"></div><p id="qMsg" style="font-weight:800;min-height:1.6em;margin-top:8px"></p></div></div>'+hint(HINT[0])+navBtns();
+ const dots=()=>{$('dots').innerHTML=Array.from({length:S.need},(_,i)=>'<i class="'+(i<S.got?'on':'')+'"></i>').join('')};
+ const nq=()=>{if(!$('qFace'))return;let e;do{e=l.pool[Math.floor(Math.random()*l.pool.length)]}while(e===S.ans);S.ans=e;const ks=Object.keys(P);$('qFace').innerHTML=mask(e);$('qOpts').innerHTML=l.pool.map(x=>'<button class="mk" data-q="'+x+'" style="font-size:18px;min-height:54px">'+E[x].nm+'</button>').join('');dots();$('qMsg').textContent=''};
+ nq();
+ S.click=b=>{if(!b.dataset.q||S.wait)return;rec({k:'猜猜我的心情',q:'看到「'+E[S.ans].nm+'」的臉',a:E[b.dataset.q].nm,ok:b.dataset.q===S.ans?1:0});if(b.dataset.q===S.ans){b.classList.add('on');win();S.got++;dots();$('qMsg').textContent='答對了！'+E[S.ans].nm+'：'+E[S.ans].body+'。';if(S.got>=S.need){$('qMsg').textContent+='你完成了心情好朋友！';finishMod()}else{S.wait=1;S.tm=setTimeout(()=>{S.wait=0;nq()},1800)}}else{b.classList.add('bad','shake');soft();$('qMsg').textContent='再看一次：眉毛往哪裡？嘴巴是什麼形狀？'}};
+}
+
+/* 環節二：心情故事 */
+function m2(l){
+ const s=l.story;S.k=0;
+ const draw=()=>{const done=S.k>=s.asks.length;let h='<h3>心情故事：'+s.title+'</h3><div class="scene"><p>'+s.scene+'</p><div class="who">'+s.cast.map(k=>pal(k,S['e_'+k]||'calm')).join('')+'</div></div>';
+  s.asks.slice(0,S.k).forEach(a=>{h+='<div class="say">'+pal(a.who,S['e_'+a.who])+'<div class="bubble">'+a.why+'</div></div>'});
+  if(!done){const a=s.asks[S.k];h+='<p style="margin-top:14px;font-size:19px"><span class="pause">暫停</span>'+a.q+'</p><div class="masks">'+ALL.map(e=>'<button class="mk" data-a="'+e+'">'+mask(e)+E[e].nm+'</button>').join('')+'</div><p id="aMsg" style="font-weight:800;min-height:1.6em;margin-top:8px"></p>'}
+  else{h+=(s.eye?'<p class="out" style="margin-top:12px"><b>戴上換位眼鏡：</b>'+s.eye+'</p>':'')+'<h3 style="margin-top:16px">接下來，怎麼做比較好？</h3>'+s.ch.map((c,i)=>'<button class="opt" data-c="'+i+'">'+c[0]+'</button><div id="out'+i+'"></div>').join('')}
+  $('mod').innerHTML=h+hint(HINT[1])+navBtns()};
+ draw();
+ S.click=b=>{
+  if(b.dataset.a){const a=s.asks[S.k];rec({k:'暫停猜心情',q:a.q,a:E[b.dataset.a].nm,ok:a.ok.includes(b.dataset.a)?1:0});if(a.ok.includes(b.dataset.a)){S['e_'+a.who]=b.dataset.a;win();S.k++;speak(a.why);draw()}else{b.classList.add('bad','shake');soft();$('aMsg').textContent='再看看線索：'+a.q.split('。')[0]+'。'}}
+  if(b.dataset.c){const c=s.ch[+b.dataset.c];rec({k:'選做法',q:s.title,a:c[0],ok:c[1]==='good'?1:0});b.classList.add(c[1]);$('out'+b.dataset.c).innerHTML='<p class="out">'+c[2]+'</p>';speak(c[2]);if(c[1]==='good'){win();finishMod()}else soft()}};
+}
+
+/* 環節三：心情法寶物 */
+function m3(l){({jar:t_jar,share:t_share,thermo:t_thermo,calm:t_calm})[l.tool](l)}
+function jarSvg(n){let s='<svg viewBox="0 0 200 230" role="img" aria-label="開心小罐子，裡面有'+n+'顆星星"><rect x="62" y="6" width="76" height="22" rx="8" fill="#c79a5b"/><path d="M50 34 h100 q14 0 14 16 v150 q0 22 -22 22 h-84 q-22 0 -22 -22 v-150 q0 -16 14 -16z" fill="#e9f6ff" stroke="#7fb6d9" stroke-width="5"/>';for(let i=0;i<Math.min(n,30);i++){const x=62+(i%5)*19+((i/5|0)%2)*8,y=200-(i/5|0)*28;s+=star(x,y,11,E[GOOD[i%4]].c)}return s+'<path d="M58 50 v120" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/></svg>'}
+function t_jar(l){
+ const ideas=['今天被老師稱讚','和好朋友一起玩','吃到喜歡的點心','學會一件新事情','家人給我抱抱'];S.n=0;
+ const draw=()=>{$('mod').innerHTML='<h3>心情法寶物：開心小罐子</h3><p class="lead">把今天的小確幸存進罐子，這就是你的「好心情存款」。存 2 件就完成。</p><div class="jar"><div>'+jarSvg(st.jar.length)+'</div><div><div>'+ideas.map(t=>'<button class="chip" data-j="'+t+'">'+t+'</button>').join('')+'</div><div class="row" style="margin-top:10px"><input type="text" id="jIn" maxlength="24" placeholder="也可以自己寫一件好事"><button class="big" id="jAdd">放進罐子</button></div><p style="margin-top:10px"><b>罐子裡有 '+st.jar.length+' 顆好心情：</b>'+(st.jar.slice(-6).map(esc).join('、')||'還是空的')+'</p></div></div>'+hint(l.hint3)+navBtns()};
+ draw();
+ const add=t=>{t=t.trim();if(!t)return;rec({k:'開心小罐子',a:t,ok:2});st.jar.push(t);save();S.n++;win();speak('存進一顆好心情：'+t);draw();if(S.n>=2)finishMod()};
+ S.click=b=>{if(b.dataset.j)add(b.dataset.j);if(b.id==='jAdd')add($('jIn').value)};
+}
+function t_share(l){
+ S.w='';S.d='';S.f='';
+ const W=['好朋友','老師','爸爸媽媽','阿公阿嬤'],DO=['陪我玩','教我寫功課','借我橡皮擦','幫我加油','送我卡片'];
+ const draw=()=>{$('mod').innerHTML='<h3>心情法寶物：好心情傳聲筒</h3><p class="lead">選一選，組成一句謝謝的話，大聲說給對方聽。</p><p class="sentence"><span class="blank">'+(S.w||'＿＿')+'</span>，謝謝你<span class="blank">'+(S.d||'＿＿')+'</span>，讓我覺得好<span class="blank">'+(S.f?E[S.f].nm:'＿＿')+'</span>！</p><p><b>說給誰聽？</b><br>'+W.map(x=>'<button class="chip'+(S.w===x?' on':'')+'" data-w="'+x+'">'+x+'</button>').join('')+'</p><p><b>他做了什麼？</b><br>'+DO.map(x=>'<button class="chip'+(S.d===x?' on':'')+'" data-d="'+x+'">'+x+'</button>').join('')+'</p><p><b>我的感覺</b></p><div class="masks" style="max-width:480px">'+GOOD.map(e=>'<button class="mk'+(S.f===e?' on':'')+'" data-f="'+e+'">'+mask(e)+E[e].nm+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="big" id="sSend">說出來，送出謝謝卡</button></div><div>'+st.cards.slice(-4).map(c=>'<p class="out">'+esc(c)+'</p>').join('')+'</div>'+hint(l.hint3)+navBtns()};
+ draw();
+ S.click=b=>{if(b.dataset.w){S.w=b.dataset.w;tap();draw()}if(b.dataset.d){S.d=b.dataset.d;tap();draw()}if(b.dataset.f){S.f=b.dataset.f;tap();draw()}
+  if(b.id==='sSend'){if(!S.w||!S.d||!S.f){soft();b.classList.add('shake');return}const t=S.w+'，謝謝你'+S.d+'，讓我覺得好'+E[S.f].nm+'！';rec({k:'謝謝卡',a:t,ok:2});st.cards.push(t);save();speak(t);win();confetti();draw();finishMod()}};
+}
+function t_thermo(l){
+ S.lv=2;S.f='';S.r='';
+ const R={angry:['被插隊','東西被拿走','被冤枉'],sad:['被拒絕','東西壞掉','好朋友不理我'],fear:['打雷','黑黑的地方','做惡夢'],nerv:['要上台','要考試','第一次做']};
+ const info=()=>{const a=ANGER[S.lv-1];$('lvInfo').innerHTML='<div style="width:110px">'+mask(S.lv<=1?'joy':S.lv===2?'nerv':'angry')+'</div><div style="flex:1 1 240px"><h3>'+a[0]+'・'+a[1]+'</h3><p><b>身體：</b>'+a[2]+'</p><p><b>可以做：</b>'+a[3]+'</p></div>'};
+ const say=()=>{$('saybox').innerHTML='<p class="sentence">我現在覺得<span class="blank">'+(S.f?E[S.f].nm:'＿＿')+'</span>，因為<span class="blank">'+(S.r?esc(S.r):'＿＿')+'</span>。</p><div class="masks" style="max-width:480px">'+BAD.map(e=>'<button class="mk'+(S.f===e?' on':'')+'" data-f="'+e+'">'+mask(e)+E[e].nm+'</button>').join('')+'</div><div style="margin-top:8px">'+(S.f?R[S.f].map(x=>'<button class="chip'+(S.r===x?' on':'')+'" data-r="'+x+'">'+x+'</button>').join(''):'')+'</div>'};
+ $('mod').innerHTML='<h3>心情法寶物：生氣火山溫度計</h3><p class="lead">拉拉看，火山到幾級了？哪一級最適合開始冷靜？</p><div class="therm"></div><input type="range" min="1" max="5" step="1" value="2" id="lv" aria-label="生氣溫度"><div class="row" style="align-items:flex-start" id="lvInfo"></div><h3 style="margin-top:16px">把壞心情說出來</h3><div id="saybox"></div><div class="row" style="margin-top:10px"><button class="big" id="tSay">我說出來了</button></div><p id="tMsg" style="font-weight:800;min-height:1.6em;margin-top:8px"></p>'+hint(l.hint3)+navBtns();
+ info();say();
+ $('lv').addEventListener('input',ev=>{S.lv=+ev.target.value;info()});
+ S.click=b=>{if(b.dataset.f){S.f=b.dataset.f;S.r='';tap();say()}if(b.dataset.r){S.r=b.dataset.r;tap();say()}
+  if(b.id==='tSay'){if(!S.f||!S.r){soft();$('tMsg').textContent='先選心情，再選原因喔！';return}rec({k:'說出壞心情',q:'火山溫度 Lv.'+S.lv,a:'我現在覺得'+E[S.f].nm+'，因為'+S.r,ok:2});speak('我現在覺得'+E[S.f].nm+'，因為'+S.r);win();$('tMsg').textContent='好棒！你把壞心情說出來了。說出來，就是管理情緒的第一步。';finishMod()}};
+}
+function t_calm(l){
+ S.s=0;S.e='';S.f='';S.h='';S.tr=-1;
+ const EV=['你沒問我就拿走我的橡皮擦','排隊時你突然站到我前面','我說話時你一直插嘴','玩遊戲沒有輪流給我玩'],FE=['很生氣又著急','有點委屈和難過','覺得不被尊重','有點孤單和失望'],HO=['先問過我再借','一起照順序排隊','等我講完再換你說','大家猜拳決定順序'];
+ const steps=[['停下來','紅燈停！手腳先不動，嘴巴先不說。'],['自我撫平','雙手放胸口，對自己說：「我現在很生氣，但我能控制自己。」'],['深呼吸','聞花香吸氣 4 秒、停 2 秒、吹蠟燭吐氣 6 秒。'],['理智思考','發生了什麼事？有沒有更好的方法？']];
+ const draw=()=>{let h='<h3>心情法寶物：理智冷靜四步驟</h3><p class="lead">像踩煞車一樣，一步一步做。做完就能用「我訊息」好好說。</p><div class="calm4">'+steps.map((x,i)=>'<div class="'+(i<S.s?'ok':i===S.s?'on':'')+'"><b>'+(i+1)+'. '+x[0]+'</b>'+x[1]+'</div>').join('')+'</div>';
+  if(S.s===0)h+='<div class="row"><button class="big" id="cGo" style="background:#F15549;box-shadow:0 4px 0 #b8352b">紅燈停！我停下來了</button></div>';
+  if(S.s===1)h+='<div class="say">'+pal('bear','calm')+'<div class="bubble">小雄：雙手放胸口，跟我說一遍：「我現在很生氣，但我能控制自己。」</div></div><button class="big" id="cGo">我說完了</button>';
+  if(S.s===2)h+='<div class="ball" id="ball"></div><p id="bTxt" style="text-align:center;font-size:22px;font-weight:800">按下開始，跟著泡泡呼吸兩次</p><div class="row" style="justify-content:center"><button class="big" id="cBreath">開始呼吸</button></div>';
+  if(S.s>=3)h+='<h3 style="margin-top:6px">我訊息造句機：事件＋我的感覺＋我希望</h3><div class="imsg"><div><b>1. 當……</b>'+EV.map(x=>'<button class="chip'+(S.e===x?' on':'')+'" data-ev="'+x+'">'+x+'</button>').join('')+'</div><div><b>2. 我覺得……</b>'+FE.map(x=>'<button class="chip'+(S.f===x?' on':'')+'" data-fe="'+x+'">'+x+'</button>').join('')+'</div><div><b>3. 我希望……</b>'+HO.map(x=>'<button class="chip'+(S.h===x?' on':'')+'" data-ho="'+x+'">'+x+'</button>').join('')+'</div></div><p class="sentence">「當<span class="blank">'+(S.e||'＿＿')+'</span>，我覺得<span class="blank">'+(S.f||'＿＿')+'</span>，我希望你可以<span class="blank">'+(S.h||'＿＿')+'</span>。」</p><button class="big" id="cSay">溫和堅定地說出來</button><p id="cMsg" style="font-weight:800;min-height:1.6em;margin-top:8px">'+(S.s>=4?'太棒了！不罵人、不動手，也把需要說清楚了。':'')+'</p>';
+  h+='<h3 style="margin-top:22px">教室心情百寶箱</h3><p class="lead">點點看每一樣法寶怎麼用。</p><div class="tre">'+TRE.map((t,i)=>'<button data-t="'+i+'" class="'+(S.tr===i?'on':'')+'"><b>'+t[0]+'</b><br><small>'+t[1]+'</small>'+(S.tr===i?'<br>'+t[2]:'')+'</button>').join('')+'</div>';
+  $('mod').innerHTML=h+hint(l.hint3)+navBtns()};
+ draw();
+ S.click=b=>{
+  if(b.id==='cGo'){win();S.s++;draw()}
+  if(b.id==='cBreath'){b.disabled=true;const ball=$('ball'),tx=$('bTxt');const seq=[['聞花香，吸氣',4000,1.2],['停一下',2000,1.2],['吹蠟燭，慢慢吐氣',6000,.6]];let k=0;const step=()=>{if(!$('ball'))return;if(k>=6){S.s=3;win();draw();return}const q=seq[k%3];tx.textContent=q[0]+'（第 '+(Math.floor(k/3)+1)+' 次）';ball.style.transitionDuration=(q[1]/1000)+'s';ball.style.transform='scale('+q[2]+')';k++;S.tm=setTimeout(step,q[1])};step()}
+  if(b.dataset.ev){S.e=b.dataset.ev;tap();draw()}if(b.dataset.fe){S.f=b.dataset.fe;tap();draw()}if(b.dataset.ho){S.h=b.dataset.ho;tap();draw()}
+  if(b.dataset.t){S.tr=+b.dataset.t===S.tr?-1:+b.dataset.t;tap();draw()}
+  if(b.id==='cSay'){if(!S.e||!S.f||!S.h){soft();$('cMsg').textContent='三個格子都選好再說喔！';return}rec({k:'我訊息',a:'當'+S.e+'，我覺得'+S.f+'，我希望你可以'+S.h,ok:2});speak('當'+S.e+'，我覺得'+S.f+'，我希望你可以'+S.h);win();S.s=4;draw();finishMod()}};
+}
+
+/* 環節四：EQ 魔法小知識 */
+function badge(i){return '<svg viewBox="0 0 160 170" role="img" aria-label="魔法徽章"><path d="M50 110 L36 166 L64 150 L80 168 L84 112z M110 110 L124 166 L96 150 L80 168 L76 112z" fill="#25499E"/><circle cx="80" cy="74" r="64" fill="#ffd23f" stroke="#e0a400" stroke-width="6"/><circle cx="80" cy="74" r="50" fill="'+L[i].c+'"/><g transform="translate(20 10)">'+feat('joy')+'</g>'+star(80,8,12,'#fff')+'</svg>'}
+function m4(l){
+ S.k=0;S.lock=0;
+ const draw=()=>{
+  if(S.k>=l.quiz.length){$('mod').innerHTML='<div class="badge pop">'+badge(cur)+'<h2>取得「'+l.nm+'」魔法徽章！</h2><p>你完成了'+l.t+'的四個環節。回家把今天學到的魔法說給家人聽吧！</p><div class="row" style="justify-content:center;margin-top:10px">'+(cur<3?'<button class="big" id="nextLesson">前往'+L[cur+1].t+'：'+L[cur+1].nm+'</button>':'')+'<button class="ghost" id="backHome">回課程地圖</button></div></div>'+hint(HINT[3])+navBtns();return}
+  const q=l.quiz[S.k];$('mod').innerHTML='<h3>EQ 魔法小知識 第 '+(S.k+1)+' / '+l.quiz.length+' 題</h3><div class="say">'+qbao()+'<div class="bubble" style="font-size:20px">'+q.q+'</div></div>'+(q.face?'<div class="masks" style="max-width:420px">'+q.face.map((e,i)=>'<button class="mk" data-o="'+i+'" aria-label="選項 '+(i+1)+'">'+mask(e)+'</button>').join('')+'</div>':q.o.map((o,i)=>'<button class="opt" data-o="'+i+'">'+o+'</button>').join(''))+'<p id="zMsg" class="out" style="display:none"></p><div id="zNext"></div>'+hint(HINT[3])+navBtns()};
+ draw();
+ S.click=b=>{
+  if(b.id==='nextLesson'){openLesson(cur+1,0);return}
+  if(b.id==='zGo'){S.lock=0;S.k++;if(S.k>=l.quiz.length){finishMod();confetti();gSay(cur<3?'恭喜拿到「'+l.nm+'」徽章！可以前往下一課囉。':'第四枚徽章到手！',true);tone([523,659,784,1047,1319],.12);drawDoors()}draw();return}
+  if(b.dataset.o===undefined||S.lock)return;const q=l.quiz[S.k],m=$('zMsg');m.style.display='block';
+  rec({k:'EQ魔法小知識',q:q.q,a:q.face?E[q.face[+b.dataset.o]].nm+'的臉':q.o[+b.dataset.o],ok:+b.dataset.o===q.a?1:0});if(+b.dataset.o===q.a){S.lock=1;b.classList.add(q.face?'on':'good');win();m.innerHTML='<b>答對了！</b>'+q.n;speak(q.n);$('zNext').innerHTML='<button class="big" id="zGo" style="margin-top:10px">'+(S.k<l.quiz.length-1?'下一題':'領取魔法徽章')+'</button>'}
+  else{b.classList.add(q.face?'bad':'warn','shake');soft();m.innerHTML='<b>再想想看。</b>'+q.n}};
+}
+
+/* ===== 大人引導 ===== */
+const SAL=[['了解自己的情緒','能覺察並說出自己當下的感受，是所有 EQ 的地基。','心情好朋友：表情臉譜、身體線索','「你覺得心裡比較像哪一張臉？肩膀或肚子有什麼感覺？」'],['妥善管理情緒','不是壓抑，而是覺察後用合適的方法安撫自己。','心情法寶物：溫度計、冷靜四步驟','「火山到 3 級了，請哪一樣法寶來幫忙降溫？」'],['自我激勵','挫折時還願意再試，能延遲滿足。','EQ 魔法小知識：「還沒」魔法句','「這次還沒成功，可以跟自己說哪一句勇敢魔法話？」'],['了解他人的情緒（同理心）','從表情、語氣、情境理解別人的感受。','心情故事：換位眼鏡','「如果你是另一位同學，心裡會怎麼想？」'],['妥善處理人際關係','用溝通化解衝突、表達界線、維持友誼。','心情故事＋我訊息造句機','「不用拳頭也不罵人，怎麼用事件＋感覺＋希望說清楚？」']];
+const FAM=[['情緒輔導型（建議）','「積木倒了你一定好生氣又好可惜，我們先抱一下深呼吸，再一起想怎麼蓋得更穩。」','情緒都正常，但我可以選擇做法。'],['忽略轉移型','「這有什麼好哭的？去吃餅乾，再蓋一個就好啦！」','壞心情不被歡迎，學會逃避而非安撫自己。'],['批評壓抑型','「再發脾氣以後就不要玩積木了！」','把生氣等同「我是壞小孩」，壓抑到爆發。'],['無界線放任型','「好啦你生氣就把積木踢開，等一下再收。」','感覺被允許，卻學不會「傷人或破壞不行」的界線。']];
+const TRN=[['覺察生氣升溫','「你要注意自我情緒調節與衝動控制。」','「老師看到你的生氣火山冒煙到 3 級了！先把兩隻手放進口袋紅燈停，吸三口花香！」'],['後設認知抽離','「檢視自己的自動化負向想法。」','「是不是有一隻生氣小怪獸跑到腦袋裡說『他一定是故意的』？我們當偵探檢查看看！」'],['認識緊張焦慮','「上台前焦慮是正常的壓力反應。」','「肚子裡好像有小青蛙在跳？拍拍肚子跟牠說：謝謝你提醒我要準備好！」'],['同理他人差異','「要尊重多元觀點。」','「戴上換位眼鏡！小華的眼鏡覺得被撞好痛，你的眼鏡覺得只是輕輕碰一下。」']];
+const tbl=(hd,rows)=>'<table class="stack"><thead><tr>'+hd.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+hd[i]+'">'+(i===0?'<b>'+c+'</b>':c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+$('v-guide').innerHTML='<h2 style="margin-top:22px">大人引導手冊</h2><p class="lead">給老師與家長：遊戲是開頭，真正的學習發生在孩子說出「我現在覺得……因為……」之後的對話。核心口訣：<b>感覺沒有對錯，行為可以選擇；生氣是可以的，但行動不能傷害自己或他人。</b></p>'+
+'<div class="card"><h3>一、課程架構：四堂課 × 四環節</h3>'+tbl(['環節','時間','EQ 能力','網站活動'],[['1. 心情好朋友','10 分','了解自己的情緒','八種臉譜卡、模仿表情、猜猜我的心情'],['2. 心情故事','15 分','了解他人情緒、處理人際關係','校園故事、暫停猜心情、換位眼鏡、後果預演'],['3. 心情法寶物','10 分','妥善管理情緒','開心小罐子、好心情傳聲筒、火山溫度計、冷靜四步驟與我訊息'],['4. EQ 魔法小知識','5 分','自我激勵、後設認知','是非與選擇題、迷思破解、魔法徽章']])+'<p style="margin-top:10px">四堂課依「由淺入深」安排：第一、二課先談好心情，儲備心理能量；第三課才加入壞心情；第四課學調節技巧並複習八種情緒。</p></div>'+
+'<div class="card"><h3>二、Salovey EQ 五大能力在低年級教室</h3>'+tbl(['能力','意思','網站對應','教室提問語'],SAL)+'</div>'+
+'<div class="card"><h3>三、低年級孩子怎麼想：把抽象詞變成畫面</h3><p>6 到 8 歲以具體形象思維為主，後設認知剛萌芽。說「情緒調節」孩子聽不懂，說「火山、小青蛙、紅燈停」就能立刻照做。一個核心概念控制在 10 到 15 分鐘。</p>'+tbl(['情境','大人的抽象說法','孩子聽得懂的說法'],TRN)+'</div>'+
+'<div class="card"><h3>四、家庭是學習情緒的第一所學校：四種回應比較</h3><p class="lead">情境：積木城堡倒塌，孩子大哭。</p>'+tbl(['回應類型','大人怎麼說','孩子學到'],FAM)+'</div>'+
+'<div class="card"><h3>五、生氣火山溫度計：大人何時介入</h3>'+tbl(['等級','區域','身體','建議做法'],ANGER)+'</div>'+
+'<div class="card"><h3>六、帶領者三素養與課堂三守則</h3><ol><li><b>絕對接納，不批判：</b>不說「這有什麼好哭的」，先肯定與傾聽。</li><li><b>示範身教：</b>用溫和、穩定的語氣示範情緒管理。</li><li><b>熟悉流程：</b>課前測試電腦與音效，熟悉四個環節的節奏。</li></ol><p><b>黑板上的三守則：</b>說話前先舉手；專心上課、踴躍發言；不嘲笑同學、不干擾上課。</p></div>'+
+'<div class="card"><h3>七、延伸到家裡</h3><ul><li>開心小罐子：每天晚餐時說一件今天存進罐子的好事。</li><li>心情報簽到：早上用八張臉譜說說今天的心情天氣。</li><li>冷靜四步驟：家裡也貼一張「停下來、自我撫平、深呼吸、理智思考」。</li></ul><p id="logTxt" class="lead" style="margin-top:8px"></p><button class="big" id="guideReport">查看這台裝置的闖關報告</button></div>';
+$('foot').innerHTML='資料依據：芯福 EQ 課《我是心情魔法師》（EQ 魔法學校）課程架構、Salovey 與 Mayer 情緒智力五大能力、Goleman 家庭情緒學習觀點、Gottman 情緒輔導研究、皮亞傑認知發展理論，以及教師提供的教學指南與簡報。角色與臉譜為本網站自繪。';
+function showLog(){const t=ALL.filter(e=>st.checkin[e]).map(e=>E[e].nm+' '+st.checkin[e]+' 次').join('、');const n=st.done.filter(d=>d.every(Boolean)).length;$('logTxt').textContent='這台裝置的紀錄：已取得 '+n+' 枚魔法徽章；開心小罐子 '+st.jar.length+' 顆；心情簽到：'+(t||'還沒有')+'。（只存在這台裝置的瀏覽器）'}
+
+/* ===== 分頁與按鈕 ===== */
+function show(v){['home','lesson','faces','guide','report'].forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v||(v==='lesson'&&b.dataset.v==='home')));if(v==='guide')showLog();if(v==='home')drawDoors();if(v!=='lesson')gHint()}
+document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('[role=tab]');if(!b)return;tap();clearTimeout(S.tm);if(b.dataset.v==='report'){openReport();return}show(b.dataset.v);scrollTo(0,0)});
+$('sndBtn').onclick=e=>{snd=!snd;e.currentTarget.textContent=snd?'音效開':'音效關';e.currentTarget.setAttribute('aria-pressed',snd)};
+$('adultBtn').onclick=e=>{const on=document.body.classList.toggle('adult');e.currentTarget.setAttribute('aria-pressed',on)};
+/* ===== 捲毛老師引導精靈 ===== */
+function teacher(){return '<svg viewBox="0 0 120 120" role="img" aria-label="捲毛老師"><circle cx="20" cy="66" r="9" fill="#fde4cc" stroke="#1f2937" stroke-width="3"/><circle cx="100" cy="66" r="9" fill="#fde4cc" stroke="#1f2937" stroke-width="3"/><circle cx="60" cy="64" r="42" fill="#fde4cc" stroke="#1f2937" stroke-width="4"/><path d="M19 58 q-2 -40 41 -40 q43 0 41 40 q-10 -14 -26 -16 q-8 6 -16 4 q-10 -2 -15 -6 q-16 4 -25 18z" fill="#3a2a20"/><path d="M60 18 q-2 -10 6 -12 q8 -1 8 6 q0 6 -6 6 q-5 0 -4 -4" stroke="#3a2a20" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="45" cy="66" r="11" fill="#fff" fill-opacity=".5" stroke="#25499E" stroke-width="3.5"/><circle cx="75" cy="66" r="11" fill="#fff" fill-opacity=".5" stroke="#25499E" stroke-width="3.5"/><path d="M56 66 h8" stroke="#25499E" stroke-width="3.5"/><path d="M40 67 q5 -6 10 0 M70 67 q5 -6 10 0" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round" fill="none"/><ellipse cx="34" cy="82" rx="6" ry="4" fill="#ff8fa3" opacity=".6"/><ellipse cx="86" cy="82" rx="6" ry="4" fill="#ff8fa3" opacity=".6"/><path d="M50 86 q10 10 20 0" stroke="#1f2937" stroke-width="4" stroke-linecap="round" fill="#e0465a"/>'+'<path d="M96 18 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1z" fill="#ffd23f" stroke="#1f2937" stroke-width="1.5"/></svg>'}
+const gEl=document.createElement('div');gEl.id='guidee';
+gEl.innerHTML='<svg class="gcur" viewBox="0 0 32 40" aria-hidden="true"><path d="M3 2 L3 32 L11 25 L16 37 L22 34 L17 23 L28 23Z" fill="#fff" stroke="#25499E" stroke-width="3.2" stroke-linejoin="round"/></svg><span class="gdir" id="gDir"></span><button class="ghead" id="gHead" aria-label="捲毛老師，點我聽提示">'+teacher()+'</button><div class="gb" id="gBub"><p id="gTxt"></p><button class="gbtn" id="gAgain">再說一次</button></div>';
+document.body.appendChild(gEl);
+let gLast='',gT=null,gCheck=false;
+function gSay(t,talk){gLast=t;$('gTxt').textContent=t;const b=$('gBub');b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(talk)speak(t);clearTimeout(gT);gT=setTimeout(()=>{b.hidden=true},9000);gQueue()}
+const curView=()=>['home','lesson','faces','guide','report'].find(x=>!$('v-'+x).hidden);
+function gHint(){
+ const v=curView();
+ if(v==='faces')return gSay('點一張卡片，聽聽這個心情的身體線索，再跟著做動作！');
+ if(v==='guide')return gSay('這一頁是給老師和家長看的引導手冊喔。');
+ if(v==='report')return gSay(allDone()?'全部完成了！可以複製報告給家長，或回課程導覽再玩一次。':'還沒全部完成也沒關係，按「未完成，保留資料下次再玩」，下次會接著玩。');
+ if(v==='home'){const n=st.done.findIndex(d=>!d.every(Boolean));return gSay(n<0?'恭喜，您好棒！四枚魔法徽章都拿到了！':!gCheck?'嗨！我是捲毛老師。先選一張臉簽到今天的心情！':'跟著我，點'+L[n].t+'「'+L[n].nm+'」出發！')}
+ const l=L[cur];
+ if(st.done[cur][mod]&&mod<3)return gSay('做得好！按「下一個環節」繼續。');
+ const t3={jar:'選兩件好事，放進開心小罐子。',share:'依序選：說給誰聽、他做了什麼、你的感覺，再按「送出謝謝卡」。',thermo:'拉拉看火山溫度計，再選心情和原因，按「我說出來了」。',calm:'跟著我一步一步做：紅燈停、撫平、深呼吸、想一想，再用我訊息說出來。'};
+ gSay(['先點卡片聽一聽、學一學表情，再到這裡猜猜我的心情，答對 3 題。','讀完故事，看到「暫停」就猜猜主角的心情。',t3[l.tool],'回答 Q寶 的魔法問題，全部答對就能領徽章！'][mod]);
+}
+const q=s=>{const e=document.querySelector(s);return e&&e.offsetParent!==null?e:null};
+function gTarget(){
+ const v=curView();
+ if(v==='home'){if(st.done.every(d=>d.every(Boolean)))return q('#allDone');if(!gCheck)return q('#checkin');const n=st.done.findIndex(d=>!d.every(Boolean));return q('.door[data-i="'+n+'"]')}
+ if(v==='faces')return q('.fc');
+ if(v==='report')return allDone()?q('#rCopy'):q('#rBack');
+ if(v!=='lesson')return null;
+ if(st.done[cur][mod]&&mod<3)return q('#nextBtn');
+ if(mod===0)return q('#qOpts');
+ if(mod===1)return q('#mod .masks')||q('#mod .opt:not(.warn):not(.mid):not(.good)');
+ if(mod===2){const t=L[cur].tool;
+  if(t==='jar')return q('.chip[data-j]');
+  if(t==='share')return !S.w?q('[data-w]'):!S.d?q('[data-d]'):!S.f?q('#mod .masks'):q('#sSend');
+  if(t==='thermo')return !S.f?q('#saybox .masks'):!S.r?q('[data-r]'):q('#tSay');
+  if(t==='calm'){const b=q('#cBreath');if(q('#cGo'))return q('#cGo');if(b)return b.disabled?q('#ball'):b;return !S.e?q('[data-ev]'):!S.f?q('[data-fe]'):!S.h?q('[data-ho]'):q('#cSay')}}
+ if(mod===3)return q('#zGo')||q('#nextLesson')||q('#mod [data-o]');
+ return null;
+}
+let gRaf=0;function gQueue(){if(!gRaf)gRaf=requestAnimationFrame(()=>{gRaf=0;gPlace()})}
+function gPlace(){
+ const W=innerWidth,H=innerHeight,top=($('hdr').getBoundingClientRect().bottom||60)+8,t=gTarget(),dir=$('gDir');
+ gEl.hidden=!cel.hidden;let x,y,park=!t,lab='';
+ if(t){const r=t.getBoundingClientRect();x=r.left+Math.min(r.width*.7,r.width-10);y=r.top+Math.min(r.height*.7,r.height-8);
+  if(r.bottom<top+10){y=top+6;lab='往上滑'}else if(r.top>H-20){y=H-14;lab='往下滑'}}
+ else{x=W-16;y=H-16}
+ x=Math.max(10,Math.min(W-10,x));y=Math.max(top,Math.min(H-10,y));
+ gEl.classList.toggle('fx',x>W-270);gEl.classList.toggle('fy',y>H-200);gEl.classList.toggle('park',park);
+ dir.textContent=lab;dir.hidden=!lab;
+ gEl.style.left=x+'px';gEl.style.top=y+'px';
+}
+addEventListener('scroll',gQueue,{passive:true});addEventListener('resize',gQueue);
+document.addEventListener('click',()=>setTimeout(gQueue,60));
+const gMO=new MutationObserver(gQueue);gMO.observe(document.querySelector('main'),{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','class','hidden']});
+$('gHead').addEventListener('click',ev=>{ev.stopPropagation();tap();const b=$('gBub');clearTimeout(gT);b.hidden=false;speak(gLast);gT=setTimeout(()=>{b.hidden=true},9000)});
+$('gAgain').addEventListener('click',()=>speak(gLast));
+$('navHome').addEventListener('click',()=>{tap();clearTimeout(S.tm);show('home');const d=$('doors');scrollTo(0,d.getBoundingClientRect().top+scrollY-110)});
+$('checkin').addEventListener('click',ev=>{if(ev.target.closest('.mk')){gCheck=true;setTimeout(gHint,2600)}});
+
+/* ===== 全部完成：恭喜，您好棒！ ===== */
+function clap(){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const sr=ac.sampleRate,buf=ac.createBuffer(1,sr*.08,sr),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4);for(let i=0;i<26;i++){const t=ac.currentTime+i*.11+Math.random()*.05,src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=1200+Math.random()*900;g.gain.value=.5+Math.random()*.4;src.connect(f).connect(g).connect(ac.destination);src.start(t)}}catch(e){}}
+const cel=document.createElement('div');cel.id='cele';cel.hidden=true;
+cel.innerHTML='<div class="cc pop"><div class="row" style="justify-content:center;gap:4px">'+['joy','proud','surp'].map(e=>'<div style="width:96px">'+mask(e)+'</div>').join('')+'</div><h2 class="bigcap">恭喜，您好棒！</h2><p style="font-size:19px">四堂魔法課全部完成，拿到四枚魔法徽章。<br>你是真正的心情魔法師！</p><div class="row" style="justify-content:center;margin:8px 0">'+[0,1,2,3].map(badge).map(x=>'<div style="width:62px">'+x+'</div>').join('')+'</div><div class="row" style="justify-content:center"><button class="big" id="celeReport">看闖關報告</button><button class="big" id="celeReplay" style="background:#F15549;box-shadow:0 4px 0 #b8352b">回課程導覽再玩一次</button><button class="ghost" id="celeOk">關閉</button></div></div>';
+document.body.appendChild(cel);
+function celebrate(){cel.hidden=false;win();setTimeout(clap,300);speak('恭喜，您好棒！你是真正的心情魔法師！');confetti();setTimeout(confetti,600);setTimeout(confetti,1200);setTimeout(confetti,1900);setTimeout(clap,2200);gQueue()}
+$('celeOk').addEventListener('click',()=>{cel.hidden=true;show('home');scrollTo(0,0);gQueue()});
+$('celeAgain').addEventListener('click',celebrate);
+let rsArm=0;$('resetAll').addEventListener('click',ev=>{const b=ev.currentTarget;if(!rsArm){rsArm=1;b.textContent='再按一次確認清除紀錄';setTimeout(()=>{rsArm=0;b.textContent='換下一位小朋友，重新開始'},4000);return}rsArm=0;st={done:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],jar:[],cards:[],checkin:{},log:[]};save();gCheck=false;b.textContent='換下一位小朋友，重新開始';drawDoors();scrollTo(0,0);gHint()});
+if(allDone())setTimeout(celebrate,700);
+/* ===== 闖關報告 ===== */
+function rpt(){
+ const today=new Date(),d=today.getFullYear()+'/'+(today.getMonth()+1)+'/'+today.getDate();
+ const nb=st.done.filter(x=>x.every(Boolean)).length;
+ let txt='心情魔法學校 闖關報告\n日期：'+d+'\n小朋友：'+($('rName')?$('rName').value.trim():'')+'\n魔法徽章：'+nb+' / 4\n';
+ let h='<div class="row" style="justify-content:space-between"><h2>闖關報告</h2><span class="lead">'+d+'</span></div><div class="row"><label for="rName"><b>小朋友名字：</b></label><input type="text" id="rName" maxlength="12" placeholder="可填可不填"></div><p style="margin-top:10px"><b>魔法徽章：</b>'+nb+' / 4　<b>開心小罐子：</b>'+st.jar.length+' 顆</p>'+(nb<4?'<p class="out"><b>還沒全部完成也沒關係。</b>按下方綠色的「未完成，保留資料下次再玩」，進度和作答紀錄會留在這台裝置，下次打開就能接著玩。</p>':'')+'';
+
+ L.forEach((l,i)=>{const rows=st.log.filter(r=>r.l===i);
+  const tries=rows.filter(r=>r.ok!==2),ok=tries.filter(r=>r.ok===1).length;
+  h+='<div class="card"><h3>'+l.t+'「'+l.nm+'」'+(st.done[i].every(Boolean)?'<span class="done">　已取得徽章</span>':'　完成 '+st.done[i].filter(Boolean).length+' / 4 環節')+'</h3>'+(tries.length?'<p class="lead">選擇題共作答 '+tries.length+' 次，答對 '+ok+' 次（答對率 '+Math.round(ok/tries.length*100)+'%）</p>':'')+
+  (rows.length?'<table class="stack"><thead><tr><th>環節</th><th>項目</th><th>題目或情境</th><th>孩子的作答</th><th>結果</th></tr></thead><tbody>'+rows.map(r=>'<tr><td data-l="環節">'+MODS[r.m][0]+'</td><td data-l="項目">'+esc(r.k)+'</td><td data-l="題目">'+esc(r.q||'')+'</td><td data-l="作答">'+esc(r.a)+'</td><td data-l="結果">'+(r.ok===1?'<b style="color:#4F6323">答對</b>':r.ok===0?'<b style="color:#F15549">再試一次</b>':'完成')+'</td></tr>').join('')+'</tbody></table>':'<p class="lead">還沒有作答紀錄。</p>')+'</div>';
+  txt+='\n【'+l.t+' '+l.nm+'】'+(st.done[i].every(Boolean)?'已取得徽章':'完成 '+st.done[i].filter(Boolean).length+'/4 環節')+(tries.length?'；選擇題答對 '+ok+'/'+tries.length:'')+'\n'+rows.map(r=>'・'+MODS[r.m][0]+'｜'+r.k+'｜'+(r.q?r.q+'｜':'')+r.a+'｜'+(r.ok===1?'答對':r.ok===0?'再試一次':'完成')).join('\n')+'\n'});
+ const ci=ALL.filter(e=>st.checkin[e]).map(e=>E[e].nm+' '+st.checkin[e]+' 次').join('、')||'沒有紀錄';
+ h+='<div class="card"><h3>心情報簽到</h3><p>'+ci+'</p></div><div class="card"><h3>給大人的觀察提示</h3><ul><li>「再試一次」多的題目，是下次課堂可以再補充說明的地方。</li><li>心情故事裡孩子選的情緒沒有標準答案，請把它當作和孩子聊天的開頭。</li><li>留意孩子在「說出心情」和「我訊息」選的句子，可以延伸到班級真實情境。</li></ul></div>';
+ txt+='\n心情報簽到：'+ci+'\n';
+ return {h,txt};
+}
+function openReport(){cel.hidden=true;show('report');const r=rpt();$('rBody').innerHTML=r.h;scrollTo(0,0);gQueue()}
+$('rCopy').addEventListener('click',async()=>{const r=rpt();try{await navigator.clipboard.writeText(r.txt);$('rMsg').textContent='已複製！可以貼到 Word、Google 文件或 LINE 給家長。'}catch(e){$('rMsg').textContent='這台裝置不允許複製，請改用截圖保存。'}});
+$('rAgain').addEventListener('click',playAgain);$('rBack').addEventListener('click',()=>{tap();save();show('home');const d=$('doors');scrollTo(0,d.getBoundingClientRect().top+scrollY-110);gSay('進度已經保存，下次打開會從這裡接著玩喔！',true)});
+function playAgain(){st={done:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],jar:[],cards:[],checkin:{},log:[]};save();gCheck=false;cel.hidden=true;show('home');drawDoors();const d=$('doors');scrollTo(0,d.getBoundingClientRect().top+scrollY-110);gHint()}
+$('celeReport').addEventListener('click',openReport);$('celeReplay').addEventListener('click',playAgain);$('doneReport').addEventListener('click',openReport);$('guideReport').addEventListener('click',openReport);
+gHint();
+}
+</script>
+</body>
+</html>
