@@ -508,7 +508,7 @@ const gEl=document.createElement('div');gEl.id='guidee';
 gEl.innerHTML='<svg class="gcur" viewBox="0 0 32 40" aria-hidden="true"><path d="M3 2 L3 32 L11 25 L16 37 L22 34 L17 23 L28 23Z" fill="#fff" stroke="#25499E" stroke-width="3.2" stroke-linejoin="round"/></svg><span class="gdir" id="gDir"></span><button class="ghead" id="gHead" aria-label="捲毛老師，點我聽提示">'+teacher()+'</button><div class="gb" id="gBub"><p id="gTxt"></p><button class="gbtn" id="gAgain">再說一次</button></div>';
 document.body.appendChild(gEl);
 let gLast='',gT=null,gCheck=false;
-function gSay(t,talk){gLast=t;$('gTxt').textContent=t;const b=$('gBub');b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(talk)speak(t);clearTimeout(gT);gT=setTimeout(()=>{b.hidden=true},9000);gQueue()}
+function gSay(t,talk){gLast=t;$('gTxt').textContent=t;const b=$('gBub');b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(talk)speak(t);clearTimeout(gT);gT=setTimeout(()=>{b.hidden=true},3000);gQueue()}
 const curView=()=>['home','lesson','faces','guide','report'].find(x=>!$('v-'+x).hidden);
 function gHint(){
  const v=curView();
@@ -554,7 +554,7 @@ function gPlace(){
 addEventListener('scroll',gQueue,{passive:true});addEventListener('resize',gQueue);
 document.addEventListener('click',()=>setTimeout(gQueue,60));
 const gMO=new MutationObserver(gQueue);gMO.observe(document.querySelector('main'),{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','class','hidden']});
-$('gHead').addEventListener('click',ev=>{ev.stopPropagation();tap();const b=$('gBub');clearTimeout(gT);b.hidden=false;speak(gLast);gT=setTimeout(()=>{b.hidden=true},9000)});
+$('gHead').addEventListener('click',ev=>{ev.stopPropagation();tap();const b=$('gBub');clearTimeout(gT);b.hidden=false;speak(gLast);gT=setTimeout(()=>{b.hidden=true},3000)});
 $('gAgain').addEventListener('click',()=>speak(gLast));
 $('navHome').addEventListener('click',()=>{tap();clearTimeout(S.tm);show('home');const d=$('doors');scrollTo(0,d.getBoundingClientRect().top+scrollY-110)});
 $('checkin').addEventListener('click',ev=>{if(ev.target.closest('.mk')){gCheck=true;setTimeout(gHint,2600)}});
