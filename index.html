@@ -214,7 +214,7 @@ footer{padding:24px 0 40px;color:var(--soft);font-size:14px}
     <div class="fgrid" id="faceGrid"></div>
   </section>
 
-  <section id="v-report" hidden><div id="rBody" style="margin-top:20px"></div><div class="row ract"><button class="big" id="rCopy">複製報告文字</button><button class="big" id="rSheet" style="background:#ACB53E;color:#26324f;box-shadow:0 4px 0 #7d8526">儲存到 Google 試算表</button><button class="big" id="rAgain" style="background:#F15549;box-shadow:0 4px 0 #b8352b">回課程導覽再玩一次</button><button class="big" id="rBack" style="background:#4F6323;box-shadow:0 4px 0 #2f3d14">未完成，保留資料下次再玩</button></div><p id="rMsg" class="lead" style="font-weight:800"></p><div id="rLink"></div></section>
+  <section id="v-report" hidden><div id="rBody" style="margin-top:20px"></div><div class="row ract"><button class="big" id="rCopy">複製報告文字</button><button class="big" id="rSheet" style="background:#ACB53E;color:#26324f;box-shadow:0 4px 0 #7d8526">☁️ 存到雲端</button><button class="big" id="rAgain" style="background:#F15549;box-shadow:0 4px 0 #b8352b">回課程導覽再玩一次</button><button class="big" id="rBack" style="background:#4F6323;box-shadow:0 4px 0 #2f3d14">未完成，保留資料下次再玩</button></div><p id="rMsg" class="lead" style="font-weight:800"></p><div id="rLink"></div></section>
   <section id="v-guide" hidden class="gl"></section>
   <footer id="foot"></footer>
 </main>
@@ -492,7 +492,7 @@ $('v-guide').innerHTML='<h2 style="margin-top:22px">大人引導手冊</h2><p cl
 '<div class="card"><h3>四、家庭是學習情緒的第一所學校：四種回應比較</h3><p class="lead">情境：積木城堡倒塌，孩子大哭。</p>'+tbl(['回應類型','大人怎麼說','孩子學到'],FAM)+'</div>'+
 '<div class="card"><h3>五、生氣火山溫度計：大人何時介入</h3>'+tbl(['等級','區域','身體','建議做法'],ANGER)+'</div>'+
 '<div class="card"><h3>六、帶領者三素養與課堂三守則</h3><ol><li><b>絕對接納，不批判：</b>不說「這有什麼好哭的」，先肯定與傾聽。</li><li><b>示範身教：</b>用溫和、穩定的語氣示範情緒管理。</li><li><b>熟悉流程：</b>課前測試電腦與音效，熟悉四個環節的節奏。</li></ol><p><b>黑板上的三守則：</b>說話前先舉手；專心上課、踴躍發言；不嘲笑同學、不干擾上課。</p></div>'+
-'<div class="card"><h3>七、延伸到家裡</h3><ul><li>開心小罐子：每天晚餐時說一件今天存進罐子的好事。</li><li>心情報簽到：早上用八張臉譜說說今天的心情天氣。</li><li>冷靜四步驟：家裡也貼一張「停下來、自我撫平、深呼吸、理智思考」。</li></ul><p id="logTxt" class="lead" style="margin-top:8px"></p><button class="big" id="guideReport">查看這台裝置的闖關報告</button></div>'+'<div class="card" id="gasCard"><h3>八、把闖關報告存到 Google 試算表</h3><p>在試算表的 Apps Script 部署成「網頁應用程式」後，把網址貼在這裡。之後在闖關報告按「儲存到 Google 試算表」，就會新增到「闖關摘要」和「作答明細」兩個分頁。</p><div class="row"><input type="text" id="gasUrl" placeholder="https://script.google.com/macros/s/……/exec" style="width:min(100%,560px)"><button class="big" id="gasSave">儲存設定</button></div><p id="gasState" class="lead" style="margin-top:8px;font-weight:800"></p><p class="lead" style="font-size:14px">網址只存在這台裝置的瀏覽器；換一台平板要再貼一次。</p></div>';
+'<div class="card"><h3>七、延伸到家裡</h3><ul><li>開心小罐子：每天晚餐時說一件今天存進罐子的好事。</li><li>心情報簽到：早上用八張臉譜說說今天的心情天氣。</li><li>冷靜四步驟：家裡也貼一張「停下來、自我撫平、深呼吸、理智思考」。</li></ul><p id="logTxt" class="lead" style="margin-top:8px"></p><button class="big" id="guideReport">查看這台裝置的闖關報告</button></div>';
 $('foot').innerHTML='資料依據：芯福 EQ 課《我是心情魔法師》（EQ 魔法學校）課程架構、Salovey 與 Mayer 情緒智力五大能力、Goleman 家庭情緒學習觀點、Gottman 情緒輔導研究、皮亞傑認知發展理論，以及教師提供的教學指南與簡報。角色與臉譜為本網站自繪。';
 function showLog(){const t=ALL.filter(e=>st.checkin[e]).map(e=>E[e].nm+' '+st.checkin[e]+' 次').join('、');const n=st.done.filter(d=>d.every(Boolean)).length;$('logTxt').textContent='這台裝置的紀錄：已取得 '+n+' 枚魔法徽章；開心小罐子 '+st.jar.length+' 顆；心情簽到：'+(t||'還沒有')+'。（只存在這台裝置的瀏覽器）'}
 
@@ -592,7 +592,8 @@ function playAgain(){st={done:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],jar:[],c
 $('celeReport').addEventListener('click',openReport);$('celeReplay').addEventListener('click',playAgain);$('doneReport').addEventListener('click',openReport);$('guideReport').addEventListener('click',openReport);
 /* ===== 存到 Google 試算表（Apps Script 網頁應用程式）===== */
 const GASKEY='eq-gas';
-const gasUrl=()=>{try{return localStorage.getItem(GASKEY)||''}catch(e){return ''}};
+const GASDEF='https://script.google.com/macros/s/AKfycbw2gWrX9CJbxXKG-eUnDdVZdxWZT3kkom51nMh0KDDLKlrgP-bfljiSqMNMo_jTiyEFFQ/exec';
+const gasUrl=()=>{try{return localStorage.getItem(GASKEY)||GASDEF}catch(e){return GASDEF}};
 const gasOk=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u);
 function sheetData(){
  const rates=L.map((l,i)=>{const t=st.log.filter(r=>r.l===i&&r.ok!==2);return t.length?Math.round(t.filter(r=>r.ok===1).length/t.length*100)+'%':''});
@@ -602,10 +603,10 @@ function sheetData(){
 }
 async function saveSheet(){
  const u=gasUrl(),msg=$('rMsg'),lk=$('rLink');lk.innerHTML='';
- if(!gasOk(u)){msg.textContent='還沒設定 Google 試算表的網址，請到「大人引導」最下方貼上 Apps Script 網頁應用程式網址。';return}
+ if(!gasOk(u)){msg.textContent='雲端儲存暫時無法使用，請先按「複製報告文字」保存。';return}
  const d=sheetData();msg.textContent='傳送中……';
  try{await fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
-  msg.textContent='已送出到 Google 試算表！打開試算表的「闖關摘要」和「作答明細」分頁就能看到。';win()}
+  msg.textContent='已存到雲端！老師可以在 Google 試算表看到這份報告。';win()}
  catch(e){
   let dd=Object.assign({},d),href=u+'?d='+encodeURIComponent(JSON.stringify(dd)),cut=0;
   while(href.length>7000&&dd.rows.length){dd.rows=dd.rows.slice(1);cut++;href=u+'?d='+encodeURIComponent(JSON.stringify(dd))}
@@ -613,7 +614,9 @@ async function saveSheet(){
   const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.className='big';a.style.display='inline-block';a.style.textDecoration='none';a.style.marginTop='6px';a.textContent='點這裡完成儲存（開新分頁）';lk.appendChild(a)}
 }
 $('rSheet').addEventListener('click',saveSheet);
-function gasInit(){const i=$('gasUrl');if(!i)return;i.value=gasUrl();$('gasState').textContent=gasOk(gasUrl())?'已設定，報告頁可以按「儲存到 Google 試算表」。':'尚未設定。'}
+(function(){const m=location.hash.match(/gas=([\w-]{20,})/);if(!m)return;try{localStorage.setItem(GASKEY,'https://script.google.com/macros/s/'+m[1]+'/exec')}catch(e){}history.replaceState(null,'',location.pathname+location.search);window.__gasJustSet=1})();
+document.addEventListener('click',ev=>{if(ev.target.id!=='gasLink')return;const u=gasUrl(),o=$('gasLinkMsg');if(!gasOk(u)){o.textContent='請先貼上網址並按「儲存設定」。';return}const id=u.split('/s/')[1].split('/')[0];const link=location.origin+location.pathname+'#gas='+id;const done=()=>{o.textContent='已複製設定連結：'+link};if(navigator.clipboard)navigator.clipboard.writeText(link).then(done,()=>{o.textContent='請手動複製：'+link});else o.textContent='請手動複製：'+link});
+function gasInit(){const i=$('gasUrl');if(!i)return;i.value=gasUrl();$('gasState').textContent=gasOk(gasUrl())?'已設定，報告頁可以按「存到雲端」。':'尚未設定。'}
 document.addEventListener('click',ev=>{if(ev.target.id!=='gasSave')return;const v=$('gasUrl').value.trim();if(v&&!gasOk(v)){$('gasState').textContent='網址格式不對，應該是 https://script.google.com/macros/s/……/exec';soft();return}try{v?localStorage.setItem(GASKEY,v):localStorage.removeItem(GASKEY)}catch(e){}gasInit();win()});
 gasInit();
 gHint();
