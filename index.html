@@ -11,7 +11,7 @@
    IDEA: 《我是心情魔法師》學習手冊：條紋紙、彩虹緞帶、戴魔法帽的四位動物同學與綠色小精靈 Q寶
    PICTURE: 八種情緒臉譜（誇張好辨識的眉、眼、嘴與符號）＋會跟著變表情的角色
    COLOUR and TYPE: 暖紙底、魔法紫主色、彩虹緞帶點綴、每種情緒一個固定顏色；圓體 Huninn
-   LAYOUT: 首頁簽到與四堂課地圖；每堂課固定四環節步驟條；大人引導獨立分頁 */
+   LAYOUT: 首頁簽到與四堂課地圖；每堂課固定四環節步驟條；課程架構獨立分頁 */
 :root{color-scheme:light;
 --bg:#F7F6FB;--paper:#ffffff;--ink:#26324f;--soft:#6e6670;
 --line:#e3d8d2;--magic:#25499E;--magic2:#e4eaf7;--pink:#F15549;--ok:#4F6323;--leaf:#ACB53E;--sand:#B19284}
@@ -191,7 +191,7 @@ footer{padding:24px 0 40px;color:var(--soft);font-size:14px}
     <div class="hero">
       <div>
         <h1>我是心情魔法師</h1>
-        <p class="lead" style="font-size:18px;margin-top:8px">和四位戴魔法帽的小一同學，跟著綠色小精靈 Q寶，上完四堂魔法課：發現好心情、分享好心情、發現壞心情、幫解壞心情。</p>
+        <p class="lead" style="font-size:18px;margin-top:8px">和四位戴魔法帽的小一同學，跟著綠色小精靈 Q寶，上完四堂魔法課：發現好心情、分享好心情、發現壞心情、幫幫壞心情。</p>
         <div class="qb" id="qbSay"></div>
       </div>
       <div class="cast" id="cast"></div>
@@ -301,7 +301,7 @@ function pal(k,e,hat){
  if(k==='shiba')s+='<path d="M14 50 L24 6 L54 30Z M106 50 L96 6 L66 30Z" fill="#e39a4c"/><path d="M24 40 L28 18 L44 32Z M96 40 L92 18 L76 32Z" fill="#fff1dc"/><circle cx="60" cy="68" r="47" fill="#e8a55a"/><path d="M22 78 q10 26 38 26 q28 0 38 -26 q-14 -12 -38 -8 q-24 -4 -38 8z" fill="#fff6e6"/><circle cx="42" cy="46" r="4" fill="#fff6e6"/><circle cx="78" cy="46" r="4" fill="#fff6e6"/><ellipse cx="60" cy="74" rx="7" ry="5" fill="#2b1d14"/>';
  if(k==='rabbit')s+='<g transform="translate(86 34)"><path d="M0 0 L-14 -9 L-14 9Z M0 0 L14 -9 L14 9Z" fill="#F15549" stroke="#b8352b" stroke-width="2" stroke-linejoin="round"/><circle r="4.5" fill="#ff8a7d" stroke="#b8352b" stroke-width="2"/></g>';if(k==='cat')s+='<g transform="translate(88 30)"><path d="M0 0 L-14 -9 L-14 9Z M0 0 L14 -9 L14 9Z" fill="#F15549" stroke="#b8352b" stroke-width="2" stroke-linejoin="round"/><circle r="4.5" fill="#ff8a7d" stroke="#b8352b" stroke-width="2"/></g>';return s+(hat===false?'':HAT)+feat(e||'calm')+'</svg>';
 }
-function qbao(){return '<svg class="qbz" viewBox="0 0 120 120" role="img" aria-label="綠色魔法綠色小精靈 Q寶"><g class="qbody"><path class="qwl" d="M34 56 C8 18 -14 40 -2 58 C6 72 26 70 36 64Z" fill="#e6fbdc" stroke="#6cb85a" stroke-width="3" opacity=".95"/><path class="qwr" d="M86 56 C112 18 134 40 122 58 C114 72 94 70 84 64Z" fill="#e6fbdc" stroke="#6cb85a" stroke-width="3" opacity=".95"/><g class="qsprout"><path d="M60 30 v-12" stroke="#4F7A2A" stroke-width="3.5" stroke-linecap="round"/><path d="M60 20 q-14 -12 -22 -2 q10 8 22 2z" fill="#8BD46A" stroke="#4F7A2A" stroke-width="2.5"/><path d="M60 18 q12 -14 22 -4 q-10 10 -22 4z" fill="#ACB53E" stroke="#4F7A2A" stroke-width="2.5"/></g><ellipse cx="60" cy="68" rx="34" ry="38" fill="#8BD46A" stroke="#3f7a2a" stroke-width="3.5"/><ellipse cx="50" cy="48" rx="12" ry="7" fill="#fff" opacity=".35"/><ellipse cx="60" cy="84" rx="20" ry="16" fill="#c9eeb4"/><g class="qeyes"><ellipse cx="48" cy="64" rx="6" ry="7.5" fill="#1f2937"/><ellipse cx="72" cy="64" rx="6" ry="7.5" fill="#1f2937"/><circle cx="50" cy="61" r="2.2" fill="#fff"/><circle cx="74" cy="61" r="2.2" fill="#fff"/></g><ellipse cx="38" cy="76" rx="6" ry="4" fill="#ff8fa3" opacity=".6"/><ellipse cx="82" cy="76" rx="6" ry="4" fill="#ff8fa3" opacity=".6"/><path d="M53 78 q7 7 14 0" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round" fill="none"/><ellipse cx="50" cy="106" rx="7" ry="4" fill="#5fa548"/><ellipse cx="70" cy="106" rx="7" ry="4" fill="#5fa548"/></g><circle class="qsp" cx="100" cy="28" r="3" fill="#ACB53E"/><circle class="qsp q2" cx="18" cy="36" r="2.5" fill="#8BD46A"/></svg>'}
+function qbao(){return '<svg class="qbz" viewBox="0 0 120 120" role="img" aria-label="綠色魔法小精靈 Q寶"><g class="qbody"><path class="qwl" d="M34 56 C8 18 -14 40 -2 58 C6 72 26 70 36 64Z" fill="#e6fbdc" stroke="#6cb85a" stroke-width="3" opacity=".95"/><path class="qwr" d="M86 56 C112 18 134 40 122 58 C114 72 94 70 84 64Z" fill="#e6fbdc" stroke="#6cb85a" stroke-width="3" opacity=".95"/><g class="qsprout"><path d="M60 30 v-12" stroke="#4F7A2A" stroke-width="3.5" stroke-linecap="round"/><path d="M60 20 q-14 -12 -22 -2 q10 8 22 2z" fill="#8BD46A" stroke="#4F7A2A" stroke-width="2.5"/><path d="M60 18 q12 -14 22 -4 q-10 10 -22 4z" fill="#ACB53E" stroke="#4F7A2A" stroke-width="2.5"/></g><ellipse cx="60" cy="68" rx="34" ry="38" fill="#8BD46A" stroke="#3f7a2a" stroke-width="3.5"/><ellipse cx="50" cy="48" rx="12" ry="7" fill="#fff" opacity=".35"/><ellipse cx="60" cy="84" rx="20" ry="16" fill="#c9eeb4"/><g class="qeyes"><ellipse cx="48" cy="64" rx="6" ry="7.5" fill="#1f2937"/><ellipse cx="72" cy="64" rx="6" ry="7.5" fill="#1f2937"/><circle cx="50" cy="61" r="2.2" fill="#fff"/><circle cx="74" cy="61" r="2.2" fill="#fff"/></g><ellipse cx="38" cy="76" rx="6" ry="4" fill="#ff8fa3" opacity=".6"/><ellipse cx="82" cy="76" rx="6" ry="4" fill="#ff8fa3" opacity=".6"/><path d="M53 78 q7 7 14 0" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round" fill="none"/><ellipse cx="50" cy="106" rx="7" ry="4" fill="#5fa548"/><ellipse cx="70" cy="106" rx="7" ry="4" fill="#5fa548"/></g><circle class="qsp" cx="100" cy="28" r="3" fill="#ACB53E"/><circle class="qsp q2" cx="18" cy="36" r="2.5" fill="#8BD46A"/></svg>'}
 
 /* ===== 四堂課資料 ===== */
 const L=[
@@ -323,11 +323,11 @@ const L=[
    ch:[['用力推那位同學，大喊「走開啦！」','warn','後果預演：同學跌倒擦傷，兩人都被帶去學務處，下課時間全沒了，也沒人知道小飛其實很委屈。'],['自己默默忍住，回家生悶氣','mid','後果預演：沒有吵架，但心裡像吞了一顆大石頭，下次可能更生氣。壞心情不用忍著，再試一個方法。'],['深呼吸，拍拍他說：「我已經排在這裡了，被插隊我很生氣，請你排到後面。」','good','後果預演：大部分同學聽到會願意排到後面；如果不行，就請老師幫忙。']]},
   quiz:[{q:'「好孩子是不會生氣的，生氣就是不乖。」對嗎？',o:['對，乖學生要一直笑咪咪','不對！每個人都會生氣，這是大腦的保護訊號'],a:1,n:'所有情緒都是好朋友！感覺沒有對錯，只有「行為」需要選擇。'},{q:'生氣到極點時，為什麼好像聽不進老師說話？',o:['大腦警報器大響，暫時把聰明管家關起來了','因為耳朵沒洗乾淨'],a:0,n:'警報器狂響時，要先深呼吸降溫幾十秒，聰明管家才會回來上班。'},{q:'哪一張臉是「緊張」？',face:['fear','nerv','angry'],a:1,n:'緊張：眼睛往旁邊飄、嘴巴歪歪扭扭、一直冒汗。害怕：眼睛睜很大、嘴巴張開、身體發抖。'}],
   hint3:'用「生氣火山溫度計」：2 級是黃金冷靜時機。請孩子用「我現在覺得＿＿，因為＿＿」說出來，先接納，不急著講道理。'},
- {t:'第四課',nm:'幫解壞心情',goal:'學會冷靜四步驟與「我訊息」，把壞心情變成安全、有建設性的行動。',emos:ALL,pool:ALL,c:'#e6d8d1',tool:'calm',
+ {t:'第四課',nm:'幫幫壞心情',goal:'學會冷靜四步驟與「我訊息」，把壞心情變成安全、有建設性的行動。',emos:ALL,pool:ALL,c:'#e6d8d1',tool:'calm',
   story:{title:'弄濕的圖畫',scene:'美勞課快交作業了，咪寶畫了一整個早上的森林。小莉拿水桶經過時，不小心絆到桌腳，整杯水灑在畫紙上。',cast:['cat','rabbit'],eye:'咪寶的眼鏡看到「我的畫毀了」；小莉的眼鏡看到「我闖禍了，好怕被罵」。',
    asks:[{who:'cat',q:'咪寶看著濕掉的畫，眼眶紅紅、嘴角往下。她的心情可能是？',ok:['sad','angry'],why:'心愛的作品壞掉會難過，也可能同時生氣。一次有兩種心情是正常的。'},{who:'rabbit',q:'小莉嚇了一跳，擔心會被罵。她的心情可能是？',ok:['fear','nerv'],why:'不小心闖禍，會害怕、緊張，心裡也覺得對不起。'}],
    ch:[['馬上大罵：「你是故意弄壞我的畫嗎！」','warn','後果預演：小莉本來想道歉，被罵後也生氣回嘴，現場變成互相指責，畫也沒救回來。'],['先拿抹布擦乾，說：「我很難過，這張畫我畫好久。你是不小心的嗎？」','good','後果預演：小莉馬上一起擦桌子、說對不起。老師還幫忙把水漬變成森林裡的小池塘！']]},
-  quiz:[{q:'看到好朋友在哭，哪一種幫忙最能讓他覺得被懂？',o:['叫他「不要哭了啦，哭很丟臉」','坐在旁邊遞衛生紙，說「你現在很難過對嗎？」'],a:1,n:'同理心不是急著叫別人別哭，而是讓他知道「我懂你，你不是一個人」。'},{q:'功課寫錯好幾次，哪一句魔法話能幫自己加油？',o:['「我只是『還沒』學會，再練一次會更進步！」','「我就是笨蛋，永遠學不會」'],a:0,n:'加上「還沒」兩個字，大腦就會繼續長大，這就是自我激勵的秘密！'},{q:'生氣的時候可以丟東西發洩，等一下再撿就好。',o:['對','不對'],a:1,n:'生氣是可以的，但行動不能傷害自己、別人，也不能破壞東西。'}],
+  quiz:[{q:'看到好朋友在哭，哪一種幫忙最能讓他覺得被懂？',o:['叫他「不要哭了啦，哭很丟臉」','坐在旁邊遞衛生紙，說「你現在很難過對嗎？」'],a:1,n:'同理心不是急著叫別人別哭，而是讓他知道「我懂你，你不是一個人」。'},{q:'功課寫錯好幾次，哪一句魔法話能幫自己加油？',o:['「我只是『還沒』學會，再練一次會更進步！」','「我就是笨蛋，永遠學不會」'],a:0,n:'加上「還沒」兩個字，大腦就會繼續長大，這就是自我激勵的祕密！'},{q:'生氣的時候可以丟東西發洩，等一下再撿就好。',o:['對','不對'],a:1,n:'生氣是可以的，但行動不能傷害自己、別人，也不能破壞東西。'}],
   hint3:'冷靜四步驟：停下來、自我撫平、深呼吸、理智思考。冷靜後再用「我訊息」：事件＋我的感覺＋我希望。'}];
 const MODS=[['心情好朋友','10 分'],['心情故事','15 分'],['心情法寶物','10 分'],['EQ魔法小知識','5 分']];
 const HINT=['先「看見並接納」情緒，才能談管理。帶全班模仿表情與動作，再問：「什麼樣的事情會讓你出現這種心情天氣？」','在「暫停」處停下來問：「你們猜主角現在是什麼心情？為什麼？」練習從事件推論雙方感受，不急著給答案。','','用問答澄清迷思。口訣：「感覺沒有對錯，行為可以選擇。」孩子答錯時是補充說明的最好時機。'];
@@ -340,7 +340,8 @@ function tone(fs,dur,type){if(!snd)return;try{ac=ac||new (window.AudioContext||w
 const tap=()=>tone([660],.07),win=()=>tone([523,659,784,1047],.1),soft=()=>tone([440,370],.15,'sine');
 let VO=null,VM=false;function pickVoice(){try{const vs=speechSynthesis.getVoices(),mal=/(Zhiwei|YunJhe|Yunxi|Yunyang|Yunjian|Kangkang|志偉|雲哲|Male|男)/i,zt=vs.filter(v=>/zh[-_]TW/i.test(v.lang)),zh=vs.filter(v=>/^zh/i.test(v.lang));VO=zt.find(v=>mal.test(v.name))||zh.find(v=>mal.test(v.name))||zt[0]||zh[0]||null;VM=!!(VO&&mal.test(VO.name))}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function speak(t){if(!snd)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';if(VO)u.voice=VO;u.pitch=VM?0.9:0.6;u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t,cb){if(!snd)return false;try{const u=new SpeechSynthesisUtterance(t);if(cb){u.onend=cb;u.onerror=cb}u.lang='zh-TW';if(VO)u.voice=VO;u.pitch=VM?0.9:0.6;u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
+let gTok=0;function gHide(talk,t){const b=$('gBub'),k=++gTok,t0=Date.now();clearTimeout(gT);const done=()=>{if(k!==gTok)return;clearTimeout(gT);gT=setTimeout(()=>{if(k===gTok)b.hidden=true},Math.max(0,3000-(Date.now()-t0)))};if(talk&&speak(t,done)){gT=setTimeout(done,20000)}else{gT=setTimeout(()=>{if(k===gTok)b.hidden=true},3000)}}
 const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[];
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;const start=!parts.length;for(let i=0;i<120;i++)parts.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*15,vy:-Math.random()*13-4,r:Math.random()*7+4,c:E[ALL[i%8]].c,a:Math.random()*6});if(start)requestAnimationFrame(fly)}
 function fly(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});parts=parts.filter(p=>p.y<cv.height+20);if(parts.length)requestAnimationFrame(fly);else cx.clearRect(0,0,cv.width,cv.height)}
@@ -481,7 +482,7 @@ function m4(l){
   else{b.classList.add(q.face?'bad':'warn','shake');soft();m.innerHTML='<b>再想想看。</b>'+q.n}};
 }
 
-/* ===== 大人引導 ===== */
+/* ===== 課程架構 ===== */
 const SAL=[['了解自己的情緒','能覺察並說出自己當下的感受，是所有 EQ 的地基。','心情好朋友：表情臉譜、身體線索','「你覺得心裡比較像哪一張臉？肩膀或肚子有什麼感覺？」'],['妥善管理情緒','不是壓抑，而是覺察後用合適的方法安撫自己。','心情法寶物：溫度計、冷靜四步驟','「火山到 3 級了，請哪一樣法寶來幫忙降溫？」'],['自我激勵','挫折時還願意再試，能延遲滿足。','EQ 魔法小知識：「還沒」魔法句','「這次還沒成功，可以跟自己說哪一句勇敢魔法話？」'],['了解他人的情緒（同理心）','從表情、語氣、情境理解別人的感受。','心情故事：換位眼鏡','「如果你是另一位同學，心裡會怎麼想？」'],['妥善處理人際關係','用溝通化解衝突、表達界線、維持友誼。','心情故事＋我訊息造句機','「不用拳頭也不罵人，怎麼用事件＋感覺＋希望說清楚？」']];
 const FAM=[['情緒輔導型（建議）','「積木倒了你一定好生氣又好可惜，我們先抱一下深呼吸，再一起想怎麼蓋得更穩。」','情緒都正常，但我可以選擇做法。'],['忽略轉移型','「這有什麼好哭的？去吃餅乾，再蓋一個就好啦！」','壞心情不被歡迎，學會逃避而非安撫自己。'],['批評壓抑型','「再發脾氣以後就不要玩積木了！」','把生氣等同「我是壞小孩」，壓抑到爆發。'],['無界線放任型','「好啦你生氣就把積木踢開，等一下再收。」','感覺被允許，卻學不會「傷人或破壞不行」的界線。']];
 const TRN=[['覺察生氣升溫','「你要注意自我情緒調節與衝動控制。」','「老師看到你的生氣火山冒煙到 3 級了！先把兩隻手放進口袋紅燈停，吸三口花香！」'],['後設認知抽離','「檢視自己的自動化負向想法。」','「是不是有一隻生氣小怪獸跑到腦袋裡說『他一定是故意的』？我們當偵探檢查看看！」'],['認識緊張焦慮','「上台前焦慮是正常的壓力反應。」','「肚子裡好像有小青蛙在跳？拍拍肚子跟牠說：謝謝你提醒我要準備好！」'],['同理他人差異','「要尊重多元觀點。」','「戴上換位眼鏡！小華的眼鏡覺得被撞好痛，你的眼鏡覺得只是輕輕碰一下。」']];
@@ -508,12 +509,12 @@ const gEl=document.createElement('div');gEl.id='guidee';
 gEl.innerHTML='<svg class="gcur" viewBox="0 0 32 40" aria-hidden="true"><path d="M3 2 L3 32 L11 25 L16 37 L22 34 L17 23 L28 23Z" fill="#fff" stroke="#25499E" stroke-width="3.2" stroke-linejoin="round"/></svg><span class="gdir" id="gDir"></span><button class="ghead" id="gHead" aria-label="捲毛老師，點我聽提示">'+teacher()+'</button><div class="gb" id="gBub"><p id="gTxt"></p><button class="gbtn" id="gAgain">再說一次</button></div>';
 document.body.appendChild(gEl);
 let gLast='',gT=null,gCheck=false;
-function gSay(t,talk){gLast=t;$('gTxt').textContent=t;const b=$('gBub');b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(talk)speak(t);clearTimeout(gT);gT=setTimeout(()=>{b.hidden=true},3000);gQueue()}
+function gSay(t,talk){gLast=t;$('gTxt').textContent=t;const b=$('gBub');b.hidden=false;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');gHide(talk,t);gQueue()}
 const curView=()=>['home','lesson','faces','guide','report'].find(x=>!$('v-'+x).hidden);
 function gHint(){
  const v=curView();
  if(v==='faces')return gSay('點一張卡片，聽聽這個心情的身體線索，再跟著做動作！');
- if(v==='guide')return gSay('這一頁是給老師和家長看的引導手冊喔。');
+ if(v==='guide')return gSay('這一頁是課程架構，給老師和家長看的喔。');
  if(v==='report')return gSay(allDone()?'全部完成了！可以複製報告給家長，或回課程導覽再玩一次。':'還沒全部完成也沒關係，按「未完成，保留資料下次再玩」，下次會接著玩。');
  if(v==='home'){const n=st.done.findIndex(d=>!d.every(Boolean));return gSay(n<0?'恭喜，您好棒！四枚魔法徽章都拿到了！':!gCheck?'嗨！我是捲毛老師。先選一張臉簽到今天的心情！':'跟著我，點'+L[n].t+'「'+L[n].nm+'」出發！')}
  const l=L[cur];
@@ -554,7 +555,7 @@ function gPlace(){
 addEventListener('scroll',gQueue,{passive:true});addEventListener('resize',gQueue);
 document.addEventListener('click',()=>setTimeout(gQueue,60));
 const gMO=new MutationObserver(gQueue);gMO.observe(document.querySelector('main'),{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','class','hidden']});
-$('gHead').addEventListener('click',ev=>{ev.stopPropagation();tap();const b=$('gBub');clearTimeout(gT);b.hidden=false;speak(gLast);gT=setTimeout(()=>{b.hidden=true},3000)});
+$('gHead').addEventListener('click',ev=>{ev.stopPropagation();tap();const b=$('gBub');b.hidden=false;gHide(true,gLast)});
 $('gAgain').addEventListener('click',()=>speak(gLast));
 $('navHome').addEventListener('click',()=>{tap();clearTimeout(S.tm);show('home');const d=$('doors');scrollTo(0,d.getBoundingClientRect().top+scrollY-110)});
 $('checkin').addEventListener('click',ev=>{if(ev.target.closest('.mk')){gCheck=true;setTimeout(gHint,2600)}});
